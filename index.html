@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>千禧年數學難題統一風格系列</title>
+<title>千禧年數學難題 × AI 擬人化｜統一風格創作系列</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="description" content="一份專案指示、一組鎖定的生成配方，做出 5 件作品和 1 個延伸用途：21:9 海報三部曲、4:5 學習圖卡、2:3 書籍封面，以及 Live2D 動態桌布。">
+<meta name="description" content="用同一份風格指南與固定生圖設定，讓 AI 穩定畫出畫風一致的 3 張 21:9 海報、學習圖卡、書籍封面，並進一步拆層做成互動 Live2D 動態桌布。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="千禧年數學難題 × AI 擬人化 統一風格系列">
-<meta property="og:description" content="一份專案指示、一組鎖定的生成配方，做出 5 件作品和 1 個延伸用途，最上方是實際執行中的 Live2D 動態桌布。">
+<meta property="og:title" content="千禧年數學難題 × AI 擬人化｜統一風格創作系列">
+<meta property="og:description" content="同一套視覺規則，橫跨海報、學習圖卡、書籍封面與互動 Live2D 動態桌布。最上方可直接體驗即時運行的動態桌布。">
 <meta property="og:image" content="https://otis222.github.io/millennium-style-series/thumb.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F5F3EE">
@@ -16,35 +16,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-/* VOICE   occasion: an art series presented like a launched product; hushed, exact, expensive
-   IDEA    a product page in a dark showroom: the live wallpaper on a display under one spotlight, then the series and its full write-up
-   PICTURE the running W6 wallpaper in a display bezel that tilts open as the page scrolls, with a segmented switch for the three characters
-   COLOUR  the series' own cotton paper #F5F3EE and ink #2B2522, its obsidian panel #11131B for the display, the plate band and code; each character's swatch colour as its accent
-   TYPE    Noto Sans TC 700 tight for display and text, EB Garamond / Palatino for the series' Latin codes
-   LAYOUT  laptop: slim bar, title over the display, switch beneath, then two-column sections; phone: title, display, switch, stacked sections */
 :root{color-scheme:light;--bg:#F5F3EE;--paper2:#ECE7DE;--ink:#2B2522;--text:#3A332F;--muted:#645D56;--line:#D3CBBF;--line2:#C3B9AB;--plate:#11131B;--pink:#EDE8DF;--pmuted:#ABA59C;--moon:#EDE8DF;--gem:#4654AD;--cla:#983B13;--gpt:#2F6E6C;--gemL:#A39CC9;--claL:#B46B4A;--gptL:#A8C4C6;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--latin:"Palatino Linotype",Palatino,"Book Antiqua","EB Garamond",serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.8 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.85 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--gem);outline-offset:3px}
-.band{padding-block:clamp(36px,5vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gem);outline-offset:3px}
+.band{padding-block:clamp(38px,5vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin-inline:auto}
 h1,h2,h3,h4{color:var(--ink);font-family:var(--sans);margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,3.9vw,50px);line-height:1.12;font-weight:700;letter-spacing:-.025em;word-break:keep-all}
-h2{font-size:clamp(28px,3vw,40px);line-height:1.18;font-weight:700;letter-spacing:-.025em}
-h3{font-size:20px;line-height:1.45;font-weight:700;letter-spacing:-.01em;margin:2.4em 0 .7em}
-h4{font-size:16.5px;line-height:1.6;font-weight:700;margin:1.9em 0 .4em}
+h1{font-size:clamp(30px,3.9vw,50px);line-height:1.15;font-weight:700;letter-spacing:-.025em;word-break:keep-all}
+h2{font-size:clamp(26px,2.9vw,38px);line-height:1.22;font-weight:700;letter-spacing:-.02em}
+h3{font-size:20px;line-height:1.45;font-weight:700;letter-spacing:-.01em;margin:2.2em 0 .65em}
+h4{font-size:16.5px;line-height:1.6;font-weight:700;margin:1.7em 0 .4em}
 p,ul,ol{margin:0 0 1em;max-width:46em}
 ul,ol{padding-left:1.3em}
-li{margin:.3em 0}
+li{margin:.35em 0}
 li::marker{color:var(--muted)}
 b,strong{font-weight:700;color:var(--ink)}
-code{font:.9em/1.5 Consolas,"SFMono-Regular",Menlo,monospace;background:var(--paper2);color:var(--ink);padding:.12em .4em;border-radius:5px;overflow-wrap:anywhere}
+code{font:.88em/1.5 Consolas,"SFMono-Regular",Menlo,monospace;background:var(--paper2);color:var(--ink);padding:.12em .42em;border-radius:5px;overflow-wrap:anywhere}
 /* top bar */
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:60px;padding-inline:max(4vw,16px);background:rgb(245 243 238/.84);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:60px;padding-inline:max(4vw,16px);background:rgb(245 243 238/.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
 .mark i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px rgb(43 37 34/.35);flex:none}
 .links{display:flex;gap:4px 22px;margin-left:auto;font-size:14px}
@@ -53,9 +47,10 @@ code{font:.9em/1.5 Consolas,"SFMono-Regular",Menlo,monospace;background:var(--pa
 .gh{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap}
 .gh:hover{background:rgb(43 37 34/.05)}
 .gh svg{width:17px;height:17px;fill:currentColor}
-/* first screen: title, then the running wallpaper under one light */
+/* hero & live interactive stage */
 .stage{position:relative;padding:clamp(30px,4.2vw,60px) max(5vw,16px) clamp(40px,5vw,72px);background:radial-gradient(60% 70% at 50% 0%,#FFFFFF,rgb(255 255 255/.4) 50%,transparent 80%);text-align:center}
-.lede{font-size:clamp(16px,1.35vw,18px);line-height:1.75;color:var(--text);max-width:38em;margin:18px auto 0}
+.kicker{display:inline-block;margin-bottom:14px;padding:4px 12px;border:1px solid var(--line2);border-radius:999px;font-size:13px;line-height:1.5;font-weight:500;color:var(--muted);background:rgb(255 255 255/.65);max-width:100%}
+.lede{font-size:clamp(16px,1.35vw,18px);line-height:1.8;color:var(--text);max-width:40em;margin:16px auto 0}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line2);color:var(--ink);background:rgb(255 255 255/.55)}
 .btn:hover{background:#fff}
@@ -66,7 +61,7 @@ code{font:.9em/1.5 Consolas,"SFMono-Regular",Menlo,monospace;background:var(--pa
 .device::after{content:"";position:absolute;left:10%;right:10%;bottom:-46px;height:46px;background:radial-gradient(closest-side,rgb(17 19 27/.16),transparent);pointer-events:none}
 .screen{position:relative;aspect-ratio:21/9;border-radius:clamp(6px,.7vw,10px);overflow:hidden;background:#14151C}
 .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:clamp(30px,3.6vw,44px);padding:5px;border:1px solid var(--line);border-radius:14px;background:rgb(255 255 255/.6)}
+.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:clamp(30px,3.6vw,44px);padding:5px;border:1px solid var(--line);border-radius:14px;background:rgb(255 255 255/.65)}
 .seg button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid transparent;border-radius:10px;background:none;color:var(--muted);font:500 14px/1 var(--sans);cursor:pointer;white-space:nowrap}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--plate);border-color:var(--plate);color:var(--pink)}
@@ -75,12 +70,16 @@ code{font:.9em/1.5 Consolas,"SFMono-Regular",Menlo,monospace;background:var(--pa
 .seg .sep{width:1px;align-self:stretch;margin:6px 4px;background:var(--line)}
 .now{margin:22px auto 0;max-width:44em}
 .now h2{font-size:clamp(22px,2.2vw,28px)}
-.now p{margin:10px auto 0;color:var(--text);font-size:15.5px;line-height:1.75}
+.now p{margin:10px auto 0;color:var(--text);font-size:15.5px;line-height:1.8}
 .now .how{color:var(--muted);font-size:14px;margin-top:12px}
-/* section heads: big heading left, muted text right */
+/* highlights strip */
+.summary-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px;max-width:1040px;margin-inline:auto;text-align:left}
+.scard{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgb(255 255 255/.65)}
+.scard b{display:block;font-size:15.5px;margin-bottom:6px;color:var(--ink)}
+.scard p{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
+/* dark obsidian showcase band */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}
 .split p{margin:0;color:var(--text)}
-/* the series as plates: the posters' charcoal panel, tilted like it */
 .plates{--t:clamp(18px,4vw,60px);background:var(--plate);color:var(--pink);clip-path:polygon(0 var(--t),100% 0,100% calc(100% - var(--t)),0 100%);padding-block:calc(var(--t) + clamp(30px,4vw,56px))}
 .plates h2{color:var(--pink)}
 .plates .split p{color:var(--pmuted)}
@@ -89,33 +88,35 @@ code{font:.9em/1.5 Consolas,"SFMono-Regular",Menlo,monospace;background:var(--pa
 .row2>figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin:0}
 .pl{margin:0}
 .pl img,.w6m img{border-radius:10px;border:1px solid rgb(255 255 255/.08);box-shadow:0 10px 24px -14px #000}
-.pl figcaption{font-size:14px;line-height:1.55;color:var(--pmuted);padding-top:12px;word-break:keep-all}
+.pl figcaption{font-size:14px;line-height:1.6;color:var(--pmuted);padding-top:12px;word-break:keep-all}
 .pl figcaption b{color:var(--pink);font-weight:500;display:block}
 .pl figcaption b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.55em;background:var(--c);vertical-align:.1em}
 .w6m{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;contain:size}
 .w6m a:last-child{min-height:0}
 .w6m a:last-child img{width:100%;height:100%;object-fit:cover}
 .zoom{display:block;cursor:zoom-in;border-radius:10px}
-/* the write-up */
+/* main story sections */
 main>section{border-top:1px solid var(--line)}
 .sec{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
 .sec>header h2{position:sticky;top:92px}
 .sec>div>h3:first-child,.sec>div>h4:first-child{margin-top:0}
-.sub{display:block;font:500 15px/1.6 var(--sans);color:var(--muted);margin-top:.6em;letter-spacing:0}
+.sub{display:block;font:400 14.5px/1.65 var(--sans);color:var(--muted);margin-top:.65em;letter-spacing:0}
 figure.fig{margin:1.8em 0 2.6em}
 figure.fig img{border:1px solid var(--line);border-radius:10px}
-figure.fig figcaption{font-size:14.5px;line-height:1.65;color:var(--muted);margin-top:12px;max-width:52em}
+figure.fig figcaption{font-size:14.5px;line-height:1.7;color:var(--muted);margin-top:12px;max-width:52em}
 figure.fig figcaption b{color:var(--ink)}
 .pair{display:grid;grid-template-columns:.8fr .6667fr;gap:22px;margin:1.8em 0 2.6em}
 .pair figure.fig{margin:0}
 .work{max-width:none}
-.work b.code{font-family:var(--latin);font-weight:600;font-size:19px;margin-right:.45em}
+.work b.code{font-family:var(--latin);font-weight:600;font-size:18px;margin-right:.45em;color:var(--muted)}
+.callout{margin:1.2em 0 1.6em;padding:16px 20px;border-left:3px solid var(--ink);border-radius:0 10px 10px 0;background:rgb(255 255 255/.58);max-width:46em}
+.callout p{margin:0}
 .swatches{display:grid;gap:10px;margin:1.3em 0 1.6em;max-width:46em}
 .sw{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:14px;align-items:center;font-size:15px;color:var(--ink)}
 .chips{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line2)}
 .chips i{flex:1}
-.tbl{overflow-x:auto;margin:1em 0 1.8em;border:1px solid var(--line);border-radius:12px;background:rgb(255 255 255/.5)}
-table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65}
+.tbl{overflow-x:auto;margin:1em 0 1.8em;border:1px solid var(--line);border-radius:12px;background:rgb(255 255 255/.55)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7}
 th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
 tbody tr:last-child td{border-bottom:0}
 th{font-weight:700;color:var(--ink);white-space:nowrap;background:var(--paper2)}
@@ -124,7 +125,15 @@ td:first-child{font-weight:500;color:var(--ink)}
 pre{margin:0;overflow-x:auto;background:var(--plate);color:var(--pink);border:1px solid var(--plate);padding:18px 20px;padding-right:96px;border-radius:12px;font:14.5px/1.75 Consolas,"SFMono-Regular",Menlo,"Noto Sans TC",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .copy{position:absolute;top:8px;right:8px;min-height:40px;min-width:72px;padding:0 14px;border:1px solid #3A3D48;border-radius:9px;background:#1C1F29;color:var(--pink);font:500 14px var(--sans);cursor:pointer}
 .copy:hover{background:#272B37}
-.note{font-size:15px;color:var(--muted)}
+.note{font-size:14.5px;color:var(--muted)}
+/* collapsible tech details so normal readers aren't overwhelmed */
+details.tech{margin:1.3em 0 1.8em;max-width:46em;border:1px solid var(--line);border-radius:12px;background:rgb(255 255 255/.5)}
+details.tech summary{cursor:pointer;padding:13px 18px;font-weight:600;font-size:15px;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details.tech summary::-webkit-details-marker{display:none}
+details.tech summary::after{content:"展開 ＋";font-size:13px;font-weight:500;color:var(--muted);flex:none}
+details.tech[open] summary::after{content:"收合 －"}
+details.tech[open] summary{border-bottom:1px solid var(--line)}
+details.tech .inner{padding:14px 18px 6px;font-size:15px}
 /* closing and footer */
 .close{text-align:center;background:radial-gradient(50% 80% at 50% 100%,var(--paper2),transparent 75%)}
 .close p{margin:14px auto 0;color:var(--text)}
@@ -146,12 +155,14 @@ dialog.full .lbw img{max-height:none;max-width:none;width:min(2400px,220vw);curs
 dialog.full .lbw{place-items:start}
 .lbc{font-size:14px;color:var(--pmuted);margin:10px 0 0;text-align:center;max-width:none}
 .x{position:fixed;top:10px;right:12px;width:44px;height:44px;border:1px solid #3A3D48;border-radius:50%;background:#1C1F29;color:var(--pink);font-size:22px;line-height:1;cursor:pointer;z-index:2}
-@media(max-width:899px){.sec,.split{grid-template-columns:minmax(0,1fr)}.sec{gap:10px}.sec>header h2{position:static}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.gh{margin-left:auto}}
+@media(max-width:899px){.sec,.split,.summary-cards{grid-template-columns:minmax(0,1fr)}.sec{gap:10px}.sec>header h2{position:static}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.links,.seg .sep{display:none}.gh{margin-left:auto}}
 @media(max-width:600px){
 body{font-size:16px}
+h1{word-break:normal}
 .bar{height:56px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
-.seg button{justify-content:center;padding:0 6px;font-size:13.5px}
+.seg button{justify-content:center;padding:0 6px;font-size:13px}
+.seg .s-sub{display:none}
 .seg .sep{display:none}
 .seg i{display:none}
 .row3{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -180,280 +191,294 @@ pre{padding-right:20px;padding-top:56px}
 </head>
 <body>
 
-<nav class="bar" aria-label="網站">
+<nav class="bar" aria-label="主導覽列">
   <a class="mark" href="#top"><i aria-hidden="true"></i>千禧年數學難題系列</a>
-  <div class="links"><a href="#works">作品</a><a href="#tools">專案指示</a><a href="#process">製作流程</a><a href="#consistency">風格一致性</a><a href="#sources">參考來源</a></div>
+  <div class="links">
+    <a href="#works">看作品</a>
+    <a href="#rules">風格設定</a>
+    <a href="#process">製作過程</a>
+    <a href="#consistency">風格一致與除錯</a>
+    <a href="#sources">參考來源</a>
+  </div>
   <a class="gh" href="https://github.com/otis222/millennium-style-series" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
 </nav>
 
-<section class="stage" id="top" aria-label="W6 動態桌布實機展示">
-  <h1>千禧年數學難題 × AI 擬人化<br class="br">統一風格系列</h1>
-  <p class="lede">一份專案指示、一組鎖定的生成配方，做出 5 件作品和 1 個延伸用途：21:9 海報三部曲（也當桌布）、4:5 學習圖卡、2:3 書籍封面，以及用三部曲拆層做成的 Live2D 動態桌布。每件作品都是一位 AI 擬人角色配上一道千禧年數學難題。</p>
+<section class="stage" id="top" aria-label="Live2D 互動動態桌布即時展示">
+  <span class="kicker">TAICA 生成式 AI 第十二週作業｜統一風格圖像產生 Agent</span>
+  <h1>千禧年數學難題 × AI 擬人化<br class="br">統一風格創作系列</h1>
+  <p class="lede">這個專案設計了一個「專門畫同一種風格」的 AI 代理人：只要先寫好一份風格規範、鎖定同一組畫風參數，之後每次只要給 5 個簡單條件，就能穩定畫出像同一場美術館展覽出品的<strong>寬銀幕海報、學習圖卡、書籍封面</strong>，甚至把海報拆成圖層，變成會呼吸、眨眼、擺手的 <strong>Live2D 互動動態桌布</strong>。</p>
   <div class="cta">
-    <a class="btn pri" href="#works">看全部作品</a>
+    <a class="btn pri" href="#works">瀏覽全部作品</a>
+    <a class="btn" href="#rules">看風格怎麼定</a>
     <a class="btn" href="https://github.com/otis222/millennium-style-series"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub 原始碼</a>
   </div>
 
-  <div class="device"><div class="screen"><iframe src="demo/index.html" title="W6 Live2D 動態桌布，實際執行中" allow="fullscreen" allowfullscreen></iframe></div></div>
+  <div class="device"><div class="screen"><iframe src="demo/index.html" title="Live2D 互動動態桌布即時展示" allow="fullscreen" allowfullscreen></iframe></div></div>
 
-  <div class="seg" role="group" aria-label="動態桌布控制">
-    <button type="button" data-t="0" aria-pressed="true" style="--c:var(--gem)"><i></i>Gemini-chan</button>
-    <button type="button" data-t="1" aria-pressed="false" style="--c:var(--cla)"><i></i>Claude-chan</button>
-    <button type="button" data-t="2" aria-pressed="false" style="--c:var(--gpt)"><i></i>ChatGPT-chan</button>
+  <div class="seg" role="group" aria-label="切換動態桌布角色">
+    <button type="button" data-t="0" aria-pressed="true" style="--c:var(--gem)"><i></i>Gemini 娘<span class="s-sub"> · P vs NP</span></button>
+    <button type="button" data-t="1" aria-pressed="false" style="--c:var(--cla)"><i></i>Claude 娘<span class="s-sub"> · 黎曼猜想</span></button>
+    <button type="button" data-t="2" aria-pressed="false" style="--c:var(--gpt)"><i></i>ChatGPT 娘<span class="s-sub"> · 流體方程</span></button>
     <span class="sep" aria-hidden="true"></span>
-    <button type="button" id="dAuto" aria-pressed="true">自動輪播</button>
+    <button type="button" id="dAuto" aria-pressed="true">自動輪播<span class="s-sub">（12 秒）</span></button>
     <button type="button" id="dFull" hidden>全螢幕</button>
   </div>
   <div class="now">
-    <h2 id="nowT">Gemini-chan × P vs NP</h2>
-    <p id="nowP">Gemini-chan 指尖的發光節點放射出計算複雜度曲線，背景是 P = NP 浮水印，右側卡片是時間複雜度圖表；主標題 POLYNOMIAL TIME。</p>
-    <p class="how">W6　Live2D 動態桌布，實際執行中。角色會眨眼、呼吸、跟著滑鼠轉頭，頭髮有物理擺動，時鐘和數學圖層即時繪製。預設每 12 秒換一位角色，也可以按角色名稱切換；在電腦上把滑鼠移進畫面，會出現桌布本身的控制列。</p>
+    <h2 id="nowT">Gemini 娘 × P vs NP</h2>
+    <p id="nowP">指尖輕觸左側發光星體，放射出計算複雜度曲線，背景浮現 P = NP 浮水印，右側卡片呈現時間複雜度圖表。</p>
+    <p class="how">上方畫面就是實際運行中的 Live2D 互動桌布：把滑鼠移到畫面上，角色會跟著轉頭、眨眼、自然呼吸，頭髮、大袖擺、手臂、龍翼與指尖魔法光束都會即時連動；左上角時鐘與右側數學圖表也是即時繪製的。</p>
+  </div>
+
+  <div class="summary-cards" aria-label="本專案三大重點">
+    <div class="scard">
+      <b>一份風格規則，通吃多種尺寸</b>
+      <p>把紙底、墨色底板、月環、色票與字體全部寫死在風格指南裡，換成 21:9 海報、4:5 學習圖卡或 2:3 書封都像同一個系列。</p>
+    </div>
+    <div class="scard">
+      <b>只填 5 個欄位就能出圖</b>
+      <p>不用每次重寫幾千字提示詞，只要告訴 AI「誰、哪道數學題、什麼用途、主題圖形、主色」，其餘細節由代理人自動補齊。</p>
+    </div>
+    <div class="scard">
+      <b>AI 畫圖，程式把關細節</b>
+      <p>針對 AI 常出錯的英文拼字、異色瞳與小字亂碼建立固定檢查清單；文字與公式改用程式排版，確保畫面乾淨一致。</p>
+    </div>
   </div>
 </section>
 
 <section class="band plates" aria-labelledby="overview">
   <div class="wrap">
     <div class="split">
-      <h2 id="overview">五件作品，<br>加一個延伸用途</h2>
-      <p>生成式 AI：文字與圖像生成的原理與實務，第十二週作業「統一風格圖像產生的 Agent」。圖片點一下可以放大。</p>
+      <h2 id="overview">5 件統一風格作品，<br>加 1 個互動桌布延伸</h2>
+      <p>橫跨三種不同用途與畫幅：3 張 21:9 寬銀幕海報、1 張 4:5 學習圖卡、1 張 2:3 書籍封面，以及直接從三部曲拆層製作的 Live2D 互動動態桌布。點任一張圖即可放大檢視細節。</p>
     </div>
     <div class="row3">
-      <figure class="pl" style="--c:var(--gemL)"><a class="zoom" href="img/W1.jpg" data-cap="W1　海報／桌布　Gemini-chan × P vs NP　21:9"><img src="img/W1-1200.jpg" width="1200" height="514" alt="W1 海報：Gemini-chan 伸手碰觸發光節點，左側是複雜度曲線與 P = NP 浮水印"></a>
-        <figcaption><b>W1　海報／桌布　21:9</b>Gemini-chan × P vs NP</figcaption></figure>
-      <figure class="pl" style="--c:var(--claL)"><a class="zoom" href="img/W2.jpg" data-cap="W2　海報／桌布　Claude-chan × 黎曼猜想　21:9"><img src="img/W2-1200.jpg" width="1200" height="514" alt="W2 海報：Claude-chan 的指尖碰到臨界線，背景是 Re(s) = 1/2 浮水印"></a>
-        <figcaption><b>W2　海報／桌布　21:9</b>Claude-chan × 黎曼猜想</figcaption></figure>
-      <figure class="pl" style="--c:var(--gptL)"><a class="zoom" href="img/W3.jpg" data-cap="W3　海報／桌布　ChatGPT-chan × Navier-Stokes　21:9"><img src="img/W3-1200.jpg" width="1200" height="514" alt="W3 海報：ChatGPT-chan 帶出碧青色的流體流線，背景是 NAVIER-STOKES 浮水印"></a>
-        <figcaption><b>W3　海報／桌布　21:9</b>ChatGPT-chan × Navier-Stokes</figcaption></figure>
+      <figure class="pl" style="--c:var(--gemL)"><a class="zoom" href="img/W1.jpg" data-cap="海報 01｜Gemini 娘 × P vs NP（21:9 寬銀幕）"><img src="img/W1-1200.jpg" width="1200" height="514" alt="海報 01：Gemini 娘伸手碰觸發光星體，左側是複雜度曲線與 P = NP 浮水印"></a>
+        <figcaption><b>海報 01｜21:9 寬銀幕</b>Gemini 娘 × P vs NP</figcaption></figure>
+      <figure class="pl" style="--c:var(--claL)"><a class="zoom" href="img/W2.jpg" data-cap="海報 02｜Claude 娘 × 黎曼猜想（21:9 寬銀幕）"><img src="img/W2-1200.jpg" width="1200" height="514" alt="海報 02：Claude 娘指尖碰到臨界線，背景是 Re(s) = 1/2 浮水印"></a>
+        <figcaption><b>海報 02｜21:9 寬銀幕</b>Claude 娘 × 黎曼猜想</figcaption></figure>
+      <figure class="pl" style="--c:var(--gptL)"><a class="zoom" href="img/W3.jpg" data-cap="海報 03｜ChatGPT 娘 × 納維－斯托克斯方程（21:9 寬銀幕）"><img src="img/W3-1200.jpg" width="1200" height="514" alt="海報 03：ChatGPT 娘指尖帶出碧青色流體漩渦，背景是 NAVIER-STOKES 浮水印"></a>
+        <figcaption><b>海報 03｜21:9 寬銀幕</b>ChatGPT 娘 × 納維－斯托克斯</figcaption></figure>
     </div>
     <div class="row2">
-      <figure class="pl" style="--c:var(--gemL)"><a class="zoom" href="img/W4.jpg" data-cap="W4　學習圖卡　Gemini-chan × P vs NP　4:5"><img src="img/W4-1200.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="W4 學習圖卡：上半部是 Gemini-chan 主視覺，下半部是 P vs NP 的中文重點說明"></a>
-        <figcaption><b>W4　學習圖卡　4:5</b>Gemini-chan × P vs NP</figcaption></figure>
-      <figure class="pl" style="--c:var(--claL)"><a class="zoom" href="img/W5.jpg" data-cap="W5　書籍封面　Claude-chan × 黎曼猜想　2:3"><img src="img/W5-1200.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="W5 書籍封面：上方紙帶是書名《黎曼猜想》，Claude-chan 占下方四分之三"></a>
-        <figcaption><b>W5　書籍封面　2:3</b>Claude-chan × 黎曼猜想</figcaption></figure>
+      <figure class="pl" style="--c:var(--gemL)"><a class="zoom" href="img/W4.jpg" data-cap="學習圖卡｜Gemini 娘 × P vs NP（4:5 直式）"><img src="img/W4-1200.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="學習圖卡：上半部是 Gemini 娘與 P vs NP 主視覺，下半部是中文觀念整理"></a>
+        <figcaption><b>學習圖卡｜4:5 直式</b>Gemini 娘 × P vs NP 觀念整理</figcaption></figure>
+      <figure class="pl" style="--c:var(--claL)"><a class="zoom" href="img/W5.jpg" data-cap="書籍封面｜Claude 娘 × 黎曼猜想（2:3 直式）"><img src="img/W5-1200.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="書籍封面：上方紙帶印著書名《黎曼猜想》，Claude 娘占下方四分之三"></a>
+        <figcaption><b>書籍封面｜2:3 直式</b>《黎曼猜想》系列圖鑑第 2 冊</figcaption></figure>
       <figure class="pl w6" style="--c:var(--moon)">
         <div class="w6m">
-          <a class="zoom" href="img/W6a.jpg" data-cap="W6　Live2D 動態桌布實機畫面"><img src="img/W6a-1200.jpg" width="1200" height="514" loading="lazy" decoding="async" alt="W6 動態桌布的實機截圖：Gemini-chan 的 21:9 桌布與時鐘"></a>
-          <a class="zoom" href="img/W6b.jpg" data-cap="W6　動態桌布的四個姿勢：靜止、眨眼、向左轉、向右轉"><img src="img/W6b-1200.jpg" width="1200" height="871" loading="lazy" decoding="async" alt="W6 動態桌布的四個姿勢：靜止、眨眼、向左轉、向右轉"></a>
+          <a class="zoom" href="img/W6a.jpg" data-cap="延伸互動｜Live2D 動態桌布實機畫面"><img src="img/W6a-1200.jpg" width="1200" height="514" loading="lazy" decoding="async" alt="Live2D 動態桌布實機截圖：Gemini 娘的 21:9 互動桌布與即時時鐘"></a>
+          <a class="zoom" href="img/W6b.jpg" data-cap="延伸互動｜角色拆層後的四種動態測試：靜止、眨眼、左轉、右轉"><img src="img/W6b-1200.jpg" width="1200" height="871" loading="lazy" decoding="async" alt="Live2D 動態桌布四個姿勢對照：靜止、眨眼、向左轉、向右轉"></a>
         </div>
-        <figcaption><b>W6　Live2D 動態桌布</b>由 W1–W3 拆層，在網頁上即時播放</figcaption></figure>
+        <figcaption><b>延伸互動｜Live2D 動態桌布</b>由三張海報拆成約 20 層，網頁與 Wallpaper Engine 都能跑</figcaption></figure>
     </div>
   </div>
 </section>
 
 <main>
-<section class="band" id="tools"><div class="sec">
-  <header><h2>一、使用的 AI 工具與專案指示<span class="sub">（風格設定）</span></h2></header>
+<section class="band" id="rules"><div class="sec">
+  <header><h2>一、風格怎麼定？<span class="sub">讓 AI 不會「每張長得不一樣」的專案指示與工具分工</span></h2></header>
   <div>
-    <h3>使用的 AI 工具</h3>
+    <h3>先講白話：這個 Agent 怎麼運作？</h3>
+    <p>一般直接請 AI 畫圖，就算貼上類似的敘述，第二張的畫風、排版、色調還是很容易跑掉。這個專案的做法，是把整個資料夾當成 AI 的專屬工作間：裡面放一份寫死的<strong>「風格聖經」（專案指示）</strong>，再規定 AI 每次動手前都必須先讀它。</p>
     <ul>
-      <li><b>生圖模型</b>：本機 ComfyUI ＋ Krea 2 Turbo（FP8）＋ 5 個風格 LoRA，所有作品共用同一組鎖定配方（Stream C）。</li>
-      <li><b>Agent</b>：AI Agent 開發環境 Antigravity 負責讀專案指示、寫 prompt、呼叫 ComfyUI API、檢查成品；學習圖卡、封面與風格修正由 Claude Code 依同一份專案指示完成。</li>
-      <li><b>後製</b>：Python（Pillow、OpenCV、matplotlib）只做文字排版、擦掉亂碼小字、虹膜調色這類小修，不重畫角色。</li>
-      <li><b>Live2D 動態桌布</b>：BiRefNet／ISNet 去背、Krea 2 補出乾淨背景與閉眼圖、See-Through（LayerDiff）把角色拆成約 20 層，網頁端用 WebGL 播放。</li>
-      <li><b>「專案」的對應</b>：整個專案資料夾就是 Agent 的專案；專案指示是資料夾裡的 <code>STYLE_GUIDE.md</code>，Agent 規則檔 <code>AGENTS.md</code> 規定每次生成前必須先讀它。</li>
+      <li><b>畫圖主力（本機生圖）</b>：用本機 ComfyUI 跑 Krea 2 Turbo 搭配 5 個固定權重的風格微調模型（LoRA），所有作品都用同一套鎖定參數，確保筆觸與光影完全統一。</li>
+      <li><b>AI 代理人（負責執行與把關）</b>：使用 Antigravity 讀取風格規範、把簡短需求展開成完整英文提示詞、自動呼叫本機畫圖並檢查成品；後續的學習圖卡、書籍封面與細節統一則由 Claude Code 依照同一份規範完成。</li>
+      <li><b>程式排版與修圖</b>：AI 很擅長畫插畫，但不擅長寫正確的數學公式與小字。因此我們用 Python 程式負責擦掉亂碼、排上正確的中英文標題與圖表數字，絕不重畫角色本體。</li>
+      <li><b>延伸動態桌布</b>：利用 AI 去背、背景補繪與自動拆層工具（See-Through），把靜態海報拆成臉、眼睛、前後髮、衣服等約 20 個圖層，放到網頁上變成即時互動的 Live2D 桌布。</li>
     </ul>
 
-    <h3>專案指示全文</h3>
-    <p><b>系列定位</b>：博物館等級的實驗性動漫編輯海報，細線條日系角色插畫加上精密數學資訊圖表，像限量展覽版畫。每件作品 = 一位 AI 擬人角色 × 一道千禧年數學難題。</p>
+    <h3>專案指示核心規則（固定不變的設計骨架）</h3>
+    <div class="callout">
+      <p><b>系列視覺定位</b>：像美術館限量展覽版畫一樣的「實驗性動漫編輯海報」——細線條日系角色插畫，結合精密的幾何星盤與數學資訊圖表。每件作品固定是「一位 AI 擬人角色 × 一道千禧年數學難題」。</p>
+    </div>
 
-    <h4>色調：固定底色，每位角色只換一組主色</h4>
-    <ul><li>共用底色：暖白棉紙 <code>#F5F3EE</code>、霧面曜石炭黑底板（<code>#0D101D</code>／<code>#10121B</code>／<code>#0D1318</code>）、淡暖象牙白月環。</li></ul>
-    <div class="swatches" aria-label="三張海報左上角的色票，取自成品">
-      <div class="sw"><span>Gemini-chan</span><span class="chips"><i style="background:#4654AD"></i><i style="background:#A39CC9"></i><i style="background:#CFB6DD"></i><i style="background:#131725"></i><i style="background:#AA9674"></i></span></div>
-      <div class="sw"><span>Claude-chan</span><span class="chips"><i style="background:#6E341F"></i><i style="background:#983B13"></i><i style="background:#B46B4A"></i><i style="background:#BDA37E"></i><i style="background:#3A3837"></i><i style="background:#EBE0D4"></i></span></div>
-      <div class="sw"><span>ChatGPT-chan</span><span class="chips"><i style="background:#6D9395"></i><i style="background:#A8C4C6"></i><i style="background:#C7C2CF"></i><i style="background:#272F31"></i><i style="background:#B6B4B6"></i></span></div>
-      <p class="note">上面三排是從 W1–W3 成品左上角的色票直接取樣的顏色。</p>
+    <h4>1. 色彩規則：固定底色，每位角色只換一組代表色</h4>
+    <p>為了讓不同角色擺在一起仍然像同一個系列，三種底色全部鎖定：外框是看得到紙紋的<strong>暖白棉紙（<code>#F5F3EE</code>）</strong>、中間是帶乾筆撕邊的<strong>霧面炭黑底板</strong>、角色身後是<strong>淡暖象牙白月環</strong>。每張作品只換一組屬於該角色的主色，並把這 5 個顏色直接畫成左上角的色票。</p>
+    <div class="swatches" aria-label="三位角色從成品取樣的代表色票">
+      <div class="sw"><span>Gemini 娘</span><span class="chips"><i style="background:#4654AD"></i><i style="background:#A39CC9"></i><i style="background:#CFB6DD"></i><i style="background:#131725"></i><i style="background:#AA9674"></i></span></div>
+      <div class="sw"><span>Claude 娘</span><span class="chips"><i style="background:#6E341F"></i><i style="background:#983B13"></i><i style="background:#B46B4A"></i><i style="background:#BDA37E"></i><i style="background:#3A3837"></i><i style="background:#EBE0D4"></i></span></div>
+      <div class="sw"><span>ChatGPT 娘</span><span class="chips"><i style="background:#6D9395"></i><i style="background:#A8C4C6"></i><i style="background:#C7C2CF"></i><i style="background:#272F31"></i><i style="background:#B6B4B6"></i></span></div>
+      <p class="note">上面三排色條直接取樣自三張海報成品左上角的色票。</p>
     </div>
     <div class="tbl"><table class="stack">
-      <thead><tr><th>角色 × 主題</th><th>主色（也是左上色票）</th><th>禁用色</th></tr></thead>
+      <thead><tr><th>角色 × 數學主題</th><th>專屬主色（左上色票）</th><th>明確禁止的顏色</th></tr></thead>
       <tbody>
-        <tr><td>Gemini-chan × P vs NP</td><td>寶藍、長春花紫、淡薰衣草粉、曜石藍黑、星光金</td><td>刺眼的綠、混濁的棕、彩虹雜色</td></tr>
-        <tr><td>Claude-chan × 黎曼猜想</td><td>赤陶橘、古銅橘、香檳金、曜石炭黑、象牙白</td><td>螢光綠、刺眼洋紅、過飽和</td></tr>
-        <tr><td>ChatGPT-chan × Navier-Stokes</td><td>冰川碧青、冰晶青、淡銀紫、深淵炭黑、香檳銀</td><td>刺眼的紅、刺眼的橘、彩虹雜色</td></tr>
+        <tr><td>Gemini 娘 × P vs NP</td><td>寶藍、長春花紫、淡薰衣草粉、曜石藍黑、星光金</td><td>刺眼螢光綠、混濁棕色、彩虹雜色</td></tr>
+        <tr><td>Claude 娘 × 黎曼猜想</td><td>赤陶橘、古銅橘、香檳金、曜石炭黑、象牙白</td><td>螢光綠、刺眼洋紅、過飽和色</td></tr>
+        <tr><td>ChatGPT 娘 × 納維－斯托克斯</td><td>冰川碧青、冰晶青、淡銀紫、深淵炭黑、香檳銀</td><td>刺眼紅色、刺眼橘色、彩虹雜色</td></tr>
       </tbody>
     </table></div>
 
-    <h4>筆觸與質感</h4>
+    <h4>2. 筆觸與光線</h4>
     <ul>
-      <li>角色：精緻細線條日系動漫插畫、寶石感通透瞳孔、髮絲逆光高光、半透明流光布料。</li>
-      <li>背景：乾筆撕邊墨色底板、棉紙纖維、極細髮絲線的圓規弧線與刻度。</li>
-      <li>光線：左側發光節點與身後月環兩個光源，打出柔和輪廓光。不要 3D 塑膠感、混濁陰影、厚塗感。</li>
+      <li><b>角色畫風</b>：精緻細線條日系動漫插畫，瞳孔帶有寶石透亮感，髮絲有逆光高光，衣料呈現半透明流光感。</li>
+      <li><b>背景質感</b>：乾筆撕邊的墨色底板、看得到纖維的棉紙，以及極細的圓規弧線與刻度。</li>
+      <li><b>統一光源</b>：固定由「左側指尖的發光星體」與「角色身後的月環」打出柔和輪廓光。禁止出現 3D 塑膠感、混濁陰影或厚塗油畫感。</li>
     </ul>
 
-    <h4>構圖：固定版型的七個元素</h4>
+    <h4>3. 固定版型的 7 個視覺元素</h4>
     <ol>
-      <li>外層：暖白棉紙，四周留白。</li>
-      <li>中層：傾斜 4–6° 的炭黑撕邊底板，發光曲線只能畫在底板內。</li>
-      <li>月環：角色頭部後方的大圓，刻有極細圓規弧線、刻度、軌道環。</li>
-      <li>角色：唯一人物，中間偏右、三分之四側身、臉朝觀眾；右手向左伸、指尖碰發光節點，左手抱書或扶腰；頭髮、耳朵或角、裙擺越過底板邊緣（破框）。</li>
-      <li>左側暗區：從指尖放射的發光曲線（複雜度曲線／ζ 函數螺旋與臨界線／流體流線），後方墊巨大的低透明度浮水印。</li>
-      <li>右側三張浮卡：右上深色極座標卡、右下紙質圖表卡、小直式線稿卡。</li>
-      <li>邊角：左上 5 格金屬漸層色票加淡水彩暈邊；左側直排「MILLENNIUM PROBLEM」。</li>
+      <li><b>暖白棉紙外框</b>：四周留白，帶出紙本展覽海報的質感。</li>
+      <li><b>傾斜炭黑撕邊底板</b>：微傾 4–6°，所有發光數學曲線都落在底板內。</li>
+      <li><b>背後月環與星盤</b>：角色頭後方的大圓，刻上極細的幾何弧線與刻度。</li>
+      <li><b>破框的角色站位</b>：畫面唯一人物，位在中間偏右、臉朝觀眾；伸手輕觸左側發光節點，另一手抱書或扶腰，髮絲與衣擺刻意超出炭黑底板到棉紙上，做出立體層次。</li>
+      <li><b>左側數學視覺區</b>：由指尖放射出對應主題的發光曲線（複雜度曲線／零點臨界線／流體流線），背後墊上一行低透明度大浮水印。</li>
+      <li><b>右側資訊浮卡</b>：右上是深色圓形極座標卡，右下是紙質數據圖表卡，旁邊疊一張小巧的服裝線稿卡。</li>
+      <li><b>邊角標誌</b>：左上角 5 格金屬漸層色票加水彩暈邊，左側直排 <code>MILLENNIUM PROBLEM</code>。</li>
     </ol>
 
-    <p><b>字體</b>：英文一律襯線體大寫；左下白色粗襯線主標題＋細橫線＋副標（左右各一個小圓點）；左側直排字淡色細襯線、字距加寬。中文用明體（思源宋體）。AI 只負責畫面，公式、標籤、中文內文由程式排版。</p>
-
-    <h4>不同用途的版型（七個元素不變，只調位置與比例）</h4>
+    <h4>4. 換用途與換尺寸時怎麼變形？（骨架不變，只調比例）</h4>
     <div class="tbl"><table class="stack">
-      <thead><tr><th>用途</th><th>畫幅</th><th>調整方式</th></tr></thead>
+      <thead><tr><th>用途</th><th>畫面比例</th><th>版面怎麼調整</th></tr></thead>
       <tbody>
-        <tr><td>海報</td><td>21:9、16:9、3:4</td><td>七個元素全部照放</td></tr>
-        <tr><td>學習圖卡</td><td>4:5</td><td>底板與角色縮到上半部，下半部留空白紙卡給重點說明，浮卡只留右上一張</td></tr>
-        <tr><td>封面</td><td>2:3</td><td>上方留空白紙帶放書名，角色放大到下方四分之三，色票移到底部，浮卡只留線稿卡</td></tr>
+        <tr><td>寬銀幕海報／桌布</td><td>21:9（也測試過 16:9、3:4）</td><td>7 個視覺元素完整呈現。</td></tr>
+        <tr><td>社群／筆記學習圖卡</td><td>4:5 直式</td><td>把底板與角色收在上半部，下半部空出大片棉紙放中文重點說明；右側只保留右上角那張浮卡。</td></tr>
+        <tr><td>系列圖鑑書籍封面</td><td>2:3 直式</td><td>最上方留空白紙帶放中文書名，角色放大佔滿下方四分之三，色票移到最底部，右側只留線稿卡。</td></tr>
       </tbody>
     </table></div>
 
-    <h4>角色設定（固定特徵，每次照抄）</h4>
+    <h4>5. 三位角色的固定外觀（跨作品照抄不走鐘）</h4>
     <ul>
-      <li><b>Gemini-chan</b>：藍→紫→粉漸層長捲髮、兩側小髮髻、呆毛；藍色貓耳；四芒星水晶髮飾；異色瞳（觀眾左側紅寶石粉、右側琥珀金，必須不同色）；靛藍＋雪白露肩寬袖禮服、金色刺繡；抱靛藍精裝書。</li>
-      <li><b>Claude-chan</b>：赤陶橘長直髮；頭部左側橘色星芒雛菊花飾＋黑白緞帶＋金流蘇；琥珀金瞳；象牙白＋霧黑維多利亞學院風長裙、黑色馬甲腰封、金鈕扣；抱咖啡色精裝書。</li>
-      <li><b>ChatGPT-chan</b>：雪白長捲髮與呆毛；珍珠白龍角、尖耳；銀白繩結飾；半透明白色龍翼、白鱗龍尾；冰紫銀瞳；雪白高領無袖絲質禮服、銀色菱格繫帶。</li>
+      <li><b>Gemini 娘</b>：藍紫粉漸層長捲髮、兩側小髮髻與呆毛、藍色貓耳、四芒星水晶髮飾；<b>招牌異色瞳</b>（畫面左眼紅寶石粉、右眼琥珀金）；靛藍配雪白露肩寬袖禮服與金線刺繡，懷抱靛藍精裝書。</li>
+      <li><b>Claude 娘</b>：赤陶橘長直髮、側邊橘色星芒花飾配黑白緞帶與金流蘇、琥珀金瞳；象牙白搭霧黑維多利亞學院風長裙與馬甲腰封，懷抱深棕精裝書。</li>
+      <li><b>ChatGPT 娘</b>：雪白銀長捲髮與呆毛、珍珠白龍角與尖耳、銀白六瓣繩結髮飾、半透明龍翼與白鱗龍尾、冰紫銀瞳；雪白高領絲質禮服配銀色繫帶。</li>
     </ul>
 
-    <p><b>禁止事項</b>：多餘角色、手指錯誤、3D 塑膠感、混濁陰影、亂碼小字、偽拉丁文段落、假簽名或浮水印、指定以外的任何文字。</p>
-
-    <p><b>下指令範本</b>：每次只給五個欄位，其他照本指示填入英文 prompt 模板。</p>
+    <h4>6. 下指令有多簡單？每次只填這 5 個欄位</h4>
+    <p>因為風格、角色特徵、版面與禁忌都已經寫進專案指示，每次要畫新作品時，我只需要輸入這 5 個欄位，代理人就會自動展開成完整的英文生圖提示詞：</p>
     <div class="code-box"><pre>角色：___／主題：___／用途與畫幅：___／主題圖形：___／主色：___</pre><button class="copy" type="button">複製</button></div>
 
-    <p><b>鎖定的生成配方（Stream C）</b>：Krea 2 Turbo FP8 ＋ qwen3vl_4b 文字編碼器；LoRA 為 masterpieces-v51 1.0、si_(wooupp) 0.60、z3zz4-k2-5 0.35、houtei9 0.25、Detailer-KREA2 0.50；取樣三段（er_sde 12 步 → 放大 1.25 倍後 euler 8 步、denoise 0.35 → euler 6 步、denoise 0.15），最後 Lanczos 放大到長邊 3840 px。每張只改 prompt 的角色與主題欄位，模型、權重、取樣器一律不動。</p>
-
-    <p><b>生成後檢查清單</b>：異色瞳是否兩眼不同色；標題、副標、直排字是否都是襯線體；<code>MILLENNIUM PROBLEM</code> 拼字；畫面上是否只有指定文字；七個元素是否都在。</p>
+    <details class="tech">
+      <summary>想看完整技術參數？（鎖定生圖模型、LoRA 權重、取樣步數與檢查清單）</summary>
+      <div class="inner">
+        <ul>
+          <li><b>專案檔案結構</b>：風格指南存於 <code>STYLE_GUIDE.md</code>，代理人工作規範存於 <code>AGENTS.md</code>，每張圖實際展開後的英文提示詞存於 <code>prompts/</code>，生圖流程檔存於 <code>workflows/</code>。</li>
+          <li><b>鎖定生圖配方</b>：模型 <code>Krea 2 Turbo FP8</code> ＋ 文字編碼器 <code>qwen3vl_4b</code> ＋ VAE <code>qwen_image_vae</code>；搭配 5 個固定權重 LoRA：<code>masterpieces-v51 (1.0)</code>、<code>si_(wooupp) (0.60)</code>、<code>z3zz4-k2-5 (0.35)</code>、<code>houtei9 (0.25)</code>、<code>Detailer-KREA2 (0.50)</code>。</li>
+          <li><b>三段細化取樣</b>：第 1 段 <code>er_sde</code> 12 步（CFG 1.0）→ 放大 1.25 倍後第 2 段 <code>euler</code> 8 步（denoise 0.35）→ 第 3 段 <code>euler</code> 6 步（denoise 0.15）→ 最終放大至長邊 3840 px。</li>
+          <li><b>生成後固定檢查清單</b>：① Gemini 兩眼異色瞳是否正確；② 標題、副標與直排字是否統一為襯線字體；③ <code>MILLENNIUM PROBLEM</code> 拼字是否正確；④ 是否殘留 AI 亂碼小字；⑤ 7 個版面元素是否齊全。</li>
+        </ul>
+      </div>
+    </details>
   </div>
 </div></section>
 
 <section class="band" id="process"><div class="sec">
-  <header><h2>二、製作流程</h2></header>
+  <header><h2>二、製作過程<span class="sub">從一開始不斷跑偏，到鎖定穩定畫風、跨尺寸套用與做成動態桌布</span></h2></header>
   <div>
-    <h3>1. 設定 Agent 與專案</h3>
-    <ul>
-      <li>整個專案資料夾就是 Agent 的「專案」：<code>STYLE_GUIDE.md</code> 是專案指示；<code>AGENTS.md</code> 是 Agent 的工作規則，規定動手前先讀專案指示；<code>prompts/</code> 放每件作品實際送出的英文 prompt；<code>workflows/</code> 放 ComfyUI 工作流。</li>
-      <li>Agent 透過本機 ComfyUI 的 API 送出工作流、取回圖片，再自己看圖，對照檢查清單找問題。</li>
-    </ul>
+    <h3>第一步：怎麼下指令讓 AI 照規則畫？</h3>
+    <p>製作「P vs NP 學習圖卡」時，我只輸入下面這一句 5 欄指令，代理人就依照風格指南自動補齊紙底、角色細節、光影與禁忌事項，展開成約 7,500 字元的英文提示詞送交生圖：</p>
+    <div class="code-box"><pre>角色：Gemini 娘／主題：P vs NP／用途與畫幅：4:5 學習圖卡／主題圖形：指尖碰到發光節點、浮水印 P = NP?、下半部留空白說明卡／主色：寶藍、長春花紫、淡薰衣草粉、曜石藍黑、星光金</pre><button class="copy" type="button">複製</button></div>
 
-    <h3>2. 怎麼下指令</h3>
-    <p>我只給五個欄位，Agent 依專案指示把色調、筆觸、七個版型元素、角色固定特徵與禁止事項展開成約 7,500 字元的英文 prompt。以學習圖卡為例：</p>
-    <div class="code-box"><pre>角色：Gemini-chan／主題：P vs NP／用途與畫幅：4:5 學習圖卡／主題圖形：指尖碰到發光節點、浮水印 P = NP?、下半部留空白說明卡／主色：寶藍、長春花紫、淡薰衣草粉、曜石藍黑、星光金</pre><button class="copy" type="button">複製</button></div>
-    <p>展開後的完整 prompt 是 <code>prompts/04_gemini_pvsnp_studycard_4x5.txt</code>。</p>
-
-    <h3>3. 選生成配方：試跑 6 次，鎖定 Stream C</h3>
+    <h3>第二步：先盲測 6 種畫風配方，挑出唯一穩定的組合</h3>
+    <p>一開始畫風並不穩定，直排英文經常拼錯、顛倒或變成亂碼，左上角色票也常常缺格。我們總共試跑了 6 組不同模型與畫風權重，最後才選出線條最細緻、色票最整齊、文字最不容易崩壞的一組並徹底鎖死：</p>
     <div class="tbl"><table class="stack">
-      <thead><tr><th>試跑</th><th>設定</th><th>結果</th></tr></thead>
+      <thead><tr><th>測試階段</th><th>嘗試的做法</th><th>實際問題與結果</th></tr></thead>
       <tbody>
-        <tr><td>Run 1–3</td><td>Krea 2 Turbo 或 RedCraft 22，搭配 Style Reference 或 z3zz4 LoRA，1920×720</td><td>直排字顛倒、拼錯或變成亂碼；色票不齊；Run 3 畫面混濁</td></tr>
-        <tr><td>Stream A1、A2</td><td>RedCraft 22＋wooupp 或 z3zz4 LoRA，再用 4x-AnimeSharp 放大到 2880×1632</td><td>線條變銳利，但直排字仍然字母錯亂或拼錯</td></tr>
-        <tr><td>Stream C</td><td>Krea 2 Turbo＋5 個 LoRA、三段取樣，長邊 3840</td><td>只有它直排字拼對、5 格色票齊全、線條最細</td></tr>
+        <tr><td>第 1–3 次測試</td><td>較低解析度單段直出，搭配參考圖或單一畫風 LoRA</td><td>直排字顛倒拼錯、出現亂碼、色票不齊，第 3 次整體畫面偏混濁。</td></tr>
+        <tr><td>第 4–5 次測試</td><td>換另一套動漫底模，再靠外部放大模型拉高解析度</td><td>角色線條變銳利了，但左側直排英文依然字母錯亂。</td></tr>
+        <tr><td>第 6 次（最終鎖定）</td><td>Krea 2 Turbo 搭配 5 個微調 LoRA，採三段漸進細化到 4K</td><td>唯一一組直排字拼對、5 格色票完整、細線條與棉紙質感最乾淨的組合，從此固定不動。</td></tr>
       </tbody>
     </table></div>
-    <p>選定後把配方寫進專案指示第十節，之後每件作品都不再改模型、LoRA 權重和取樣器。六次試跑的異色瞳也都沒畫對，這一項後來列進檢查清單（見第四節）。</p>
-    <figure class="fig"><a class="zoom" href="img/P1.jpg" data-cap="P1　生成配方怎麼選出來的：6 次試跑 → 鎖定 Stream C"><img src="img/P1-1200.jpg" srcset="img/P1-1200.jpg 1200w, img/P1.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="1331" loading="lazy" decoding="async" alt="P1 對照圖：六次配方試跑的成品縮圖，以及直排字和眼睛的細節"></a>
-      <figcaption><b>P1　生成配方怎麼選出來的：6 次試跑 → 鎖定 Stream C</b></figcaption></figure>
+    <p class="note">有趣的是，這 6 次測試全都沒把 Gemini 娘的「異色瞳」畫對（AI 習慣把兩眼畫同色），因此這一點直接被寫進固定檢查清單，後面每張必查。</p>
+    <figure class="fig"><a class="zoom" href="img/P1.jpg" data-cap="測試紀錄 1｜6 次畫風配方試跑比較，最後鎖定第 6 組"><img src="img/P1-1200.jpg" srcset="img/P1-1200.jpg 1200w, img/P1.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="1331" loading="lazy" decoding="async" alt="六次配方試跑的成品縮圖與直排字、眼睛細節對照"></a>
+      <figcaption><b>對照圖 1｜6 次畫風試跑與鎖定過程</b>：比較不同模型與微調權重下，線條、色票與文字的穩定度。</figcaption></figure>
 
-    <h3>4. 用同一組配方做出整個系列</h3>
-    <ul>
-      <li><b>三部曲</b>：#01 Gemini-chan × P vs NP、#02 Claude-chan × 黎曼猜想、#03 ChatGPT-chan × Navier-Stokes，統一成 21:9、3840×1646。也試了 16:9 和 3:4，確認換畫幅版型照樣穩定。</li>
-      <li><b>不同用途</b>：照專案指示第六節的版型，做 4:5 學習圖卡（Gemini-chan）和 2:3 書籍封面（Claude-chan），每個用途跑 2 個種子，挑構圖與留白較好的一張。</li>
-      <li>P2 是 AI 直接輸出、還沒後製的版本：紙底、撕邊底板、月環、浮卡、色票、襯線標題已經穩定出現，後製只修檢查清單抓到的問題。</li>
-    </ul>
-    <figure class="fig"><a class="zoom" href="img/P2.jpg" data-cap="P2　同一組配方的原始輸出（還沒做任何後製）"><img src="img/P2-1200.jpg" srcset="img/P2-1200.jpg 1200w, img/P2.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="778" loading="lazy" decoding="async" alt="P2 對照圖：同一組配方的原始輸出，包括三部曲、16:9、3:4、學習圖卡與封面"></a>
-      <figcaption><b>P2　同一組配方的原始輸出（還沒做任何後製）</b></figcaption></figure>
+    <h3>第三步：用同一套設定，一口氣畫出不同角色與不同尺寸</h3>
+    <p>配方鎖死之後，我們不改模型與權重，只換「角色與數學主題」，先完成三張 21:9 寬銀幕海報，也額外實測了 16:9 與 3:4 確認換比例不會跑版；接著再依版型規則，產出 4:5 學習圖卡與 2:3 書籍封面（各跑 2 個隨機種子，挑構圖留白最舒服的一張）。</p>
+    <p>下面這張對照圖是 <strong>AI 直接吐出來、完全還沒修圖的原始版本</strong>——可以看到棉紙、撕邊黑底、月環、浮卡、色票與字體風格已經高度一致，代表統一感來自規範與配方本身，而不是靠後製硬拼的。</p>
+    <figure class="fig"><a class="zoom" href="img/P2.jpg" data-cap="測試紀錄 2｜完全未修圖的 AI 原始輸出總覽（含三部曲、不同比例測試、圖卡與封面）"><img src="img/P2-1200.jpg" srcset="img/P2-1200.jpg 1200w, img/P2.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="778" loading="lazy" decoding="async" alt="同一組配方的未修圖原始輸出：包含三部曲海報、16:9 與 3:4 測試、學習圖卡和書籍封面"></a>
+      <figcaption><b>對照圖 2｜未後製的 AI 原始輸出</b>：還沒動任何修圖程式前，跨角色與跨尺寸的視覺骨架就已經統一。</figcaption></figure>
 
-    <h3>5. 後製：照檢查清單修，不重畫角色</h3>
-    <ul>
-      <li><b>Phase 4（三部曲）</b>：#01 修好直排字拼錯和異色瞳；三張右側圖表卡上模糊的小數字清掉，改用程式疊上正確的公式與標籤。</li>
-      <li><b>Phase 5（整個系列）</b>：#02、#03 的直排字改成和 #01 同一規格，#03 主標題改回襯線體；學習圖卡修異色瞳、擦假字、排中文重點；封面擦假字、重排拼錯的直排字、排書名。</li>
-      <li><b>原則</b>：AI 畫的角色和畫面不重畫，只修檢查清單列出的項目。所有修改都寫成程式（<code>phase4_polish_trilogy_21x9.py</code>、<code>phase5_consistency_fix_21x9.py</code>、<code>phase5_typeset_uses.py</code>），原圖另外保留，可以重跑也可以對照。</li>
-    </ul>
-    <figure class="fig"><a class="zoom" href="img/P3.jpg" data-cap="P3　風格跑掉的修正①：異色瞳"><img src="img/P3-1200.jpg" srcset="img/P3-1200.jpg 1200w, img/P3.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="466" loading="lazy" decoding="async" alt="P3 對照圖：Gemini-chan 異色瞳修正前後"></a>
-      <figcaption><b>P3　風格跑掉的修正①：異色瞳</b></figcaption></figure>
-    <figure class="fig"><a class="zoom" href="img/P4.jpg" data-cap="P4　風格跑掉的修正②：字體與直排字（三張海報＋W5 封面）"><img src="img/P4-1200.jpg" srcset="img/P4-1200.jpg 1200w, img/P4.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="698" loading="lazy" decoding="async" alt="P4 對照圖：三張海報與 W5 封面的直排字、#03 主標題修正前後"></a>
-      <figcaption><b>P4　風格跑掉的修正②：字體與直排字（三張海報＋W5 封面）</b></figcaption></figure>
-    <figure class="fig"><a class="zoom" href="img/P5.jpg" data-cap="P5　AI 畫畫面，文字交給程式：清掉亂碼小字、排中文內文"><img src="img/P5-1200.jpg" srcset="img/P5-1200.jpg 1200w, img/P5.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="773" loading="lazy" decoding="async" alt="P5 對照圖：擦掉亂碼小字前後，以及程式排版的中文說明與封面書名"></a>
-      <figcaption><b>P5　AI 畫畫面，文字交給程式：清掉亂碼小字、排中文內文</b></figcaption></figure>
+    <h3>第四步：照檢查清單小修細節，讓 AI 畫圖、程式排版</h3>
+    <p>拿到 AI 原圖後，我們堅持「<strong>絕不重畫角色與主視覺</strong>」，只針對檢查清單抓到的細節用程式修補：例如把 Gemini 娘誤畫成同色的眼睛調回紅／金異色瞳、把拼錯的 <code>MILLEENIUM</code> 和跑成無襯線的標題統一成相同字體、擦掉卡片上模糊的假數字，並用程式排上正確的數學公式與思源宋體中文說明。</p>
+    <figure class="fig"><a class="zoom" href="img/P3.jpg" data-cap="修補紀錄 1｜Gemini 娘異色瞳修正前後對照"><img src="img/P3-1200.jpg" srcset="img/P3-1200.jpg 1200w, img/P3.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="466" loading="lazy" decoding="async" alt="Gemini 娘異色瞳修正前後對照"></a>
+      <figcaption><b>對照圖 3｜修補異色瞳</b>：只調整單眼虹膜色相與飽和度，完整保留原本的睫毛、瞳孔與高光。</figcaption></figure>
+    <figure class="fig"><a class="zoom" href="img/P4.jpg" data-cap="修補紀錄 2｜三張海報與封面的直排字拼字、字體大小與主標題統一前後"><img src="img/P4-1200.jpg" srcset="img/P4-1200.jpg 1200w, img/P4.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="698" loading="lazy" decoding="async" alt="三張海報與封面的直排字和主標題修正前後對照"></a>
+      <figcaption><b>對照圖 4｜統一英文拼字與襯線字體</b>：修正拼錯的直排字，並把三張海報的字級、字距、位置與主標題字體對齊同一規格。</figcaption></figure>
+    <figure class="fig"><a class="zoom" href="img/P5.jpg" data-cap="修補紀錄 3｜清除 AI 亂碼小字，並以程式排上學習圖卡中文內文與書籍封面書名"><img src="img/P5-1200.jpg" srcset="img/P5-1200.jpg 1200w, img/P5.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="773" loading="lazy" decoding="async" alt="擦除亂碼小字前後，以及程式排版中文重點與書名的結果"></a>
+      <figcaption><b>對照圖 5｜清亂碼與程式排版</b>：AI 負責畫面留白與質感，中文重點與書名交給程式以思源宋體精準排版。</figcaption></figure>
 
-    <h3>6. 延伸用途：Live2D 動態桌布</h3>
-    <ul>
-      <li>三部曲的角色先用 BiRefNet／ISNet 去背，再用 Krea 2 補出角色身後的乾淨背景、畫出閉眼圖，接著用 See-Through（LayerDiff）把角色拆成約 20 個圖層，最後在網頁上用 WebGL 播放眨眼、轉頭等動作，也能匯入 Wallpaper Engine。</li>
-      <li>完成後把桌布實際跑起來截圖檢查，又找到三個跑掉的地方並修正（見第四節）。</li>
-    </ul>
-    <figure class="fig"><a class="zoom" href="img/P6.jpg" data-cap="P6　實機檢查動態桌布：又抓到三個跑掉的地方"><img src="img/P6-1200.jpg" srcset="img/P6-1200.jpg 1200w, img/P6.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="1060" loading="lazy" decoding="async" alt="P6 對照圖：動態桌布實機檢查找到的三個問題與修正後的畫面"></a>
-      <figcaption><b>P6　實機檢查動態桌布：又抓到三個跑掉的地方</b></figcaption></figure>
+    <h3>第五步：把靜態海報拆層，做成會動的 Live2D 互動桌布</h3>
+    <p>為了讓 21:9 海報真的能當電腦桌布使用，我們進一步把三張海報做成了互動版本：先用去背模型把角色分離出來，讓 AI 補繪角色身後被遮住的乾淨月球與墨色底板、並額外畫出自然的閉眼畫面；接著用 See-Through 把人物自動拆成臉部、眼睛、前後髮、衣服、龍翼與龍尾等約 20 個獨立圖層，最後在網頁端透過 WebGL 加上呼吸、轉頭、三關節手臂與垂袖布料物理，並同步做出即時數學動態圖層（也能直接匯入 Wallpaper Engine）。</p>
+    <p>做好後實際在瀏覽器裡跑起來逐格截圖檢查，又抓出三個肉眼才看得見的小毛病（像是 ChatGPT 娘眼睛看起來偏橘、時鐘把數學符號強制變大寫、以及底圖還留著舊版海報），立刻一併修正。</p>
+    <figure class="fig"><a class="zoom" href="img/P6.jpg" data-cap="修補紀錄 4｜動態桌布實機截圖檢查抓出的三個細節問題與修正結果"><img src="img/P6-1200.jpg" srcset="img/P6-1200.jpg 1200w, img/P6.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="1060" loading="lazy" decoding="async" alt="動態桌布實機檢查抓出的三個問題與修正對照"></a>
+      <figcaption><b>對照圖 6｜動態桌布實機除錯</b>：把網頁真的跑起來截圖檢查，才發現並修掉的三處細節。</figcaption></figure>
 
-    <h3>7. 我和 Agent 的分工</h3>
+    <h3>我和 AI 代理人怎麼分工？</h3>
     <ul>
-      <li><b>我</b>：決定系列主題與角色、給每件作品的五個欄位，在每個檢查點看圖，決定要不要採用、往哪個方向修。</li>
-      <li><b>Agent</b>：把欄位展開成 prompt、送出生成、看圖找問題、寫後製程式、實機截圖驗證。</li>
+      <li><b>我負責</b>：決定系列主題與角色、每次只給 5 個簡單條件，並在每個關鍵節點看圖把關，決定採用哪一張、要往哪裡修。</li>
+      <li><b>AI 代理人負責</b>：依照風格規範展開長篇提示詞、自動送交本機生圖、對照檢查清單抓問題、寫修圖與排版程式，以及開瀏覽器截圖驗收。</li>
     </ul>
   </div>
 </div></section>
 
 <section class="band" id="works"><div class="sec">
-  <header><h2>三、作品</h2></header>
+  <header><h2>三、完整作品一覽<span class="sub">5 件跨尺寸作品（海報、圖卡、書封）＋ 1 個互動動態桌布，點圖皆可放大</span></h2></header>
   <div>
-    <p>五件作品加一個延伸用途。圖說依序是編號、角色 × 主題、用途、畫幅與尺寸。</p>
-    <figure class="fig work"><a class="zoom" href="img/W1.jpg" data-cap="W1　P vs NP"><img src="img/W1-1200.jpg" srcset="img/W1-1200.jpg 1200w, img/W1.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="514" loading="lazy" decoding="async" alt="W1 海報：Gemini-chan × P vs NP，21:9"></a>
-      <figcaption><b class="code">W1</b><b>Gemini-chan × P vs NP</b>　海報／桌布　21:9，3840×1646<br>Gemini-chan 指尖的發光節點放射出計算複雜度曲線，背景是 P = NP 浮水印，右側卡片是時間複雜度圖表；主標題 POLYNOMIAL TIME。</figcaption></figure>
-    <figure class="fig work"><a class="zoom" href="img/W2.jpg" data-cap="W2　黎曼猜想"><img src="img/W2-1200.jpg" srcset="img/W2-1200.jpg 1200w, img/W2.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="514" loading="lazy" decoding="async" alt="W2 海報：Claude-chan × 黎曼猜想，21:9"></a>
-      <figcaption><b class="code">W2</b><b>Claude-chan × 黎曼猜想</b>　海報／桌布　21:9，3840×1646<br>Claude-chan 的指尖碰到臨界線，線上的零點一顆顆發光，背景是 Re(s) = 1/2 浮水印；主標題 RIEMANN HYPOTHESIS，副標 CRITICAL LINE。</figcaption></figure>
-    <figure class="fig work"><a class="zoom" href="img/W3.jpg" data-cap="W3　Navier-Stokes"><img src="img/W3-1200.jpg" srcset="img/W3-1200.jpg 1200w, img/W3.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="514" loading="lazy" decoding="async" alt="W3 海報：ChatGPT-chan × Navier-Stokes，21:9"></a>
-      <figcaption><b class="code">W3</b><b>ChatGPT-chan × Navier-Stokes</b>　海報／桌布　21:9，3840×1646<br>ChatGPT-chan 的指尖帶出碧青色的流體流線，背景是 NAVIER-STOKES 浮水印；主標題 FLUID DYNAMICS，副標 SMOOTHNESS。</figcaption></figure>
+    <figure class="fig work"><a class="zoom" href="img/W1.jpg" data-cap="海報 01｜Gemini 娘 × P vs NP（21:9，3840×1646）"><img src="img/W1-1200.jpg" srcset="img/W1-1200.jpg 1200w, img/W1.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="514" loading="lazy" decoding="async" alt="海報 01：Gemini 娘 × P vs NP，21:9"></a>
+      <figcaption><b class="code">01</b><b>Gemini 娘 × P vs NP</b>　寬銀幕海報／桌布（21:9，3840×1646）<br>以寶藍、紫與星光金為主色。Gemini 娘指尖碰觸發光四芒星，展開計算複雜度曲線與 <code>P = NP</code> 浮水印，右側卡片呈現時間複雜度對照圖表；左下標題 <code>POLYNOMIAL TIME</code>。</figcaption></figure>
+
+    <figure class="fig work"><a class="zoom" href="img/W2.jpg" data-cap="海報 02｜Claude 娘 × 黎曼猜想（21:9，3840×1646）"><img src="img/W2-1200.jpg" srcset="img/W2-1200.jpg 1200w, img/W2.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="514" loading="lazy" decoding="async" alt="海報 02：Claude 娘 × 黎曼猜想，21:9"></a>
+      <figcaption><b class="code">02</b><b>Claude 娘 × 黎曼猜想</b>　寬銀幕海報／桌布（21:9，3840×1646）<br>以赤陶橘、古銅金與象牙白為主色。Claude 娘指尖點亮臨界線上的發光零點，背景浮現 <code>Re(s) = 1/2</code> 浮水印；左下標題 <code>RIEMANN HYPOTHESIS</code>，副標 <code>CRITICAL LINE</code>。</figcaption></figure>
+
+    <figure class="fig work"><a class="zoom" href="img/W3.jpg" data-cap="海報 03｜ChatGPT 娘 × 納維－斯托克斯方程（21:9，3840×1646）"><img src="img/W3-1200.jpg" srcset="img/W3-1200.jpg 1200w, img/W3.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="514" loading="lazy" decoding="async" alt="海報 03：ChatGPT 娘 × 納維－斯托克斯方程，21:9"></a>
+      <figcaption><b class="code">03</b><b>ChatGPT 娘 × 納維－斯托克斯</b>　寬銀幕海報／桌布（21:9，3840×1646）<br>以冰川碧青、淡銀紫與炭黑為主色。ChatGPT 娘指尖帶起發光的青色流體漩渦，背景是 <code>NAVIER-STOKES</code> 浮水印；左下標題 <code>FLUID DYNAMICS</code>，副標 <code>SMOOTHNESS</code>。</figcaption></figure>
+
     <div class="pair">
-      <figure class="fig work"><a class="zoom" href="img/W4.jpg" data-cap="W4　學習圖卡"><img src="img/W4-1200.jpg" srcset="img/W4-1200.jpg 1200w, img/W4.jpg 2400w" sizes="(min-width:1240px) 480px, (min-width:601px) 48vw, 92vw" width="1200" height="1500" loading="lazy" decoding="async" alt="W4 學習圖卡：Gemini-chan × P vs NP，4:5"></a>
-        <figcaption><b class="code">W4</b><b>Gemini-chan × P vs NP</b>　學習圖卡　4:5，3072×3840<br>上半部是 Gemini-chan 與 P vs NP 主視覺，下半部是程式排版的中文重點：P、NP、P ⊆ NP，以及「P 是否等於 NP」這個還沒解決的問題。</figcaption></figure>
-      <figure class="fig work"><a class="zoom" href="img/W5.jpg" data-cap="W5　書籍封面"><img src="img/W5-1200.jpg" srcset="img/W5-1200.jpg 1200w, img/W5.jpg 2400w" sizes="(min-width:1240px) 400px, (min-width:601px) 40vw, 92vw" width="1200" height="1800" loading="lazy" decoding="async" alt="W5 書籍封面：Claude-chan × 黎曼猜想，2:3"></a>
-        <figcaption><b class="code">W5</b><b>Claude-chan × 黎曼猜想</b>　書籍封面　2:3，2560×3840<br>系列圖鑑第 2 冊《黎曼猜想》。Claude-chan 放大到下方四分之三，上方紙帶放書名，色票移到底部。</figcaption></figure>
+      <figure class="fig work"><a class="zoom" href="img/W4.jpg" data-cap="學習圖卡｜Gemini 娘 × P vs NP（4:5，3072×3840）"><img src="img/W4-1200.jpg" srcset="img/W4-1200.jpg 1200w, img/W4.jpg 2400w" sizes="(min-width:1240px) 480px, (min-width:601px) 48vw, 92vw" width="1200" height="1500" loading="lazy" decoding="async" alt="學習圖卡：Gemini 娘 × P vs NP，4:5"></a>
+        <figcaption><b class="code">04</b><b>Gemini 娘 × P vs NP</b>　學習圖卡（4:5，3072×3840）<br>把角色與炭黑底板收進上半部，下半部棉紙區用思源宋體簡明整理 P、NP、P ⊆ NP 與「P 是否等於 NP」的核心觀念。</figcaption></figure>
+      <figure class="fig work"><a class="zoom" href="img/W5.jpg" data-cap="書籍封面｜Claude 娘 × 黎曼猜想（2:3，2560×3840）"><img src="img/W5-1200.jpg" srcset="img/W5-1200.jpg 1200w, img/W5.jpg 2400w" sizes="(min-width:1240px) 400px, (min-width:601px) 40vw, 92vw" width="1200" height="1800" loading="lazy" decoding="async" alt="書籍封面：Claude 娘 × 黎曼猜想，2:3"></a>
+        <figcaption><b class="code">05</b><b>Claude 娘 × 黎曼猜想</b>　書籍封面（2:3，2560×3840）<br>假想系列圖鑑第 2 冊《黎曼猜想》。頂部空白紙帶排上書名，Claude 娘放大呈現於下方四分之三，色票移至最底部收尾。</figcaption></figure>
     </div>
-    <figure class="fig work"><a class="zoom" href="img/W6a.jpg" data-cap="W6　Live2D 動態桌布實機畫面"><img src="img/W6a-1200.jpg" srcset="img/W6a-1200.jpg 1200w, img/W6a.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="514" loading="lazy" decoding="async" alt="W6 動態桌布的實機截圖：Gemini-chan 的 21:9 桌布與時鐘"></a></figure>
-    <figure class="fig work"><a class="zoom" href="img/W6b.jpg" data-cap="W6　動態桌布的四個姿勢"><img src="img/W6b-1200.jpg" srcset="img/W6b-1200.jpg 1200w, img/W6b.jpg 1824w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="871" loading="lazy" decoding="async" alt="W6 動態桌布的四個姿勢：靜止、眨眼、向左轉、向右轉"></a>
-      <figcaption><b class="code">W6</b><b>三部曲</b>　Live2D 動態桌布（網頁、Wallpaper Engine）　21:9<br>用 W1–W3 拆層製作，可以切換三位角色，角色會眨眼、轉頭，畫面上還有時鐘與數學動態圖層。上：實機畫面；下：靜止、眨眼、向左轉、向右轉。<a href="#top">本頁最上方</a>是實際執行中的版本。</figcaption></figure>
-    <p>另外做過 16:9（Gemini-chan）和 3:4（Claude-chan）的海報版本，當作配方換畫幅的測試，收在對照圖 P2，沒有列入正式作品。</p>
-    <figure class="fig work"><a class="zoom" href="img/W0.jpg" data-cap="W0　系列總覽"><img src="img/W0-1200.jpg" srcset="img/W0-1200.jpg 1200w, img/W0.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="962" loading="lazy" decoding="async" alt="W0 系列總覽：五件作品與動態桌布排在同一張圖"></a>
-      <figcaption><b class="code">W0</b><b>系列總覽</b>　全部作品放在同一張圖，方便並排比較。</figcaption></figure>
+
+    <figure class="fig work"><a class="zoom" href="img/W6a.jpg" data-cap="延伸互動｜Live2D 動態桌布實機畫面"><img src="img/W6a-1200.jpg" srcset="img/W6a-1200.jpg 1200w, img/W6a.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="514" loading="lazy" decoding="async" alt="Live2D 動態桌布實機畫面：Gemini 娘與即時時鐘"></a></figure>
+    <figure class="fig work"><a class="zoom" href="img/W6b.jpg" data-cap="延伸互動｜動態桌布多姿勢測試：靜止、眨眼、左轉、右轉"><img src="img/W6b-1200.jpg" srcset="img/W6b-1200.jpg 1200w, img/W6b.jpg 1824w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="871" loading="lazy" decoding="async" alt="動態桌布四個姿勢對照：靜止、眨眼、向左轉、向右轉"></a>
+      <figcaption><b class="code">06</b><b>Live2D 互動動態桌布</b>　網頁／Wallpaper Engine（21:9）<br>由三張海報拆層製作，可即時切換三位角色，角色會呼吸、眨眼、隨滑鼠轉頭並連動手臂、袖擺、髮絲與指尖星光。<a href="#top">點此回到頁首直接互動體驗</a>。</figcaption></figure>
+
+    <figure class="fig work"><a class="zoom" href="img/W0.jpg" data-cap="全系列總覽｜把 5 件作品與動態桌布排在一起比較風格一致性"><img src="img/W0-1200.jpg" srcset="img/W0-1200.jpg 1200w, img/W0.jpg 2400w" sizes="(min-width:1240px) 900px, 92vw" width="1200" height="962" loading="lazy" decoding="async" alt="全系列總覽圖：將 5 件作品與動態桌布排在同一張畫面並排比較"></a>
+      <figcaption><b class="code">總覽</b><b>全系列並排對照</b>　把所有作品放在同一張圖裡，一眼就能檢視跨尺寸的風格統一感。（另曾測試 16:9 與 3:4 兩種海報畫幅，已收錄於上方對照圖 2。）</figcaption></figure>
   </div>
 </div></section>
 
 <section class="band" id="consistency"><div class="sec">
-  <header><h2>四、（加分）風格一致性<span class="sub">看得出來的地方，以及跑掉時怎麼修</span></h2></header>
+  <header><h2>四、為什麼風格這麼一致？<span class="sub">看得出來的 5 個證據、翻車時的修補方式，以及還沒完美的地方</span></h2></header>
   <div>
-    <h3>哪裡看得出風格一致（對照 W0 總覽、P2）</h3>
+    <h3>一眼看得出風格一致的 5 個地方</h3>
     <ul>
-      <li><b>版面骨架相同</b>：五件作品都有暖白棉紙、傾斜撕邊炭黑底板、月環、指尖發光節點、浮卡、色票和直排 MILLENNIUM PROBLEM。換用途時只照專案指示第六節調整位置：學習圖卡把底板縮到上半部，封面把書名放上方、色票移到底部。</li>
-      <li><b>色彩規則相同</b>：底色固定，每位角色只換一組主色，色票就是那組主色：Gemini-chan 寶藍、紫、金，Claude-chan 赤陶、古銅，ChatGPT-chan 碧青、銀。</li>
-      <li><b>筆觸相同</b>：同一組 LoRA 權重與取樣，細線條、通透瞳孔、乾筆撕邊在不同角色、不同畫幅都一樣。P2 是還沒後製的原始輸出，可以看出一致性主要來自配方和 prompt 範本，不是靠後製拼出來的。</li>
-      <li><b>字體相同</b>：英文一律襯線大寫，中文一律思源宋體；三張海報的直排字是同一個規格，W5 封面的直排字也用同一字體和字距比例。</li>
-      <li><b>同一角色跨作品認得出來</b>：Gemini-chan 在 W1 和 W4、Claude-chan 在 W2 和 W5，髮型、髮飾、服裝、瞳色都一致，因為專案指示第七節的固定特徵每次照抄。</li>
+      <li><b>同樣的版面骨架</b>：五件作品都保留暖白棉紙、傾斜撕邊炭黑底板、背後月環、指尖發光點、浮卡、色票與左側直排字；換成圖卡或書封時，只是依規則移動位置、不破壞核心結構。</li>
+      <li><b>同樣的配色邏輯</b>：紙底、墨黑與象牙月環完全相同，只有角色主色（同時也是色票）跟著主題換色：藍紫金、赤陶古銅、碧青銀。</li>
+      <li><b>同樣的筆觸與質感</b>：因為模型、微調權重與取樣步驟全程鎖死，從未後製原圖（對照圖 2）就能看出，細線條、通透瞳孔與乾筆撕邊在不同角色與尺寸上自然統一。</li>
+      <li><b>同樣的字體系統</b>：英文全面採用大寫襯線體，中文全面使用思源宋體；三張海報與封面的直排字也對齊相同的字體與字距比例。</li>
+      <li><b>同一個角色跨作品不跑臉</b>：Gemini 娘出現在海報與學習圖卡、Claude 娘出現在海報與書籍封面，兩邊的髮型、髮飾、服裝與瞳色都一眼認得出是同一人。</li>
     </ul>
 
-    <h3>為什麼能維持一致</h3>
+    <h3>能穩定產出的 4 個關鍵做法</h3>
     <ol>
-      <li>專案指示寫成「固定規則＋五個可換欄位」，Agent 每次只換欄位，不自由發揮。</li>
-      <li>生成配方鎖定，模型、LoRA 權重、取樣器都不動，風格不會因為參數改變而漂移。</li>
-      <li>生成後檢查清單：把 AI 反覆犯的錯寫成固定項目，每件新作品都照跑一次。</li>
-      <li>AI 與程式分工：AI 只畫畫面，文字一律由程式排版，避免錯字和字體不一。</li>
+      <li><b>規則寫死、欄位最小化</b>：專案指示把不變的設計細節全寫死，每次只換 5 個欄位，減少 AI 自由發揮的空間。</li>
+      <li><b>畫風參數一經選定就不再亂動</b>：鎖定模型、LoRA 權重與三段取樣流程，避免畫風隨參數漂移。</li>
+      <li><b>把 AI 常犯的錯變成固定檢查清單</b>：每次出圖都逐項檢查，而不是修完一次就忘記。</li>
+      <li><b>AI 畫圖、程式寫字</b>：把最容易翻車的英文拼字、小數字與中文段落交給程式排版。</li>
     </ol>
 
-    <h3>風格跑掉的地方與修正</h3>
+    <h3>遇到風格跑掉時怎麼救？（實戰修補清單）</h3>
     <div class="tbl"><table class="stack">
-      <thead><tr><th>跑掉的地方</th><th>發生在</th><th>怎麼修</th><th>對照圖</th></tr></thead>
+      <thead><tr><th>遇到什麼問題</th><th>發生在哪裡</th><th>怎麼修補</th></tr></thead>
       <tbody>
-        <tr><td>異色瞳畫成兩眼同色</td><td>W1、W4（6 次配方試跑也都沒畫對）</td><td>只在虹膜範圍內調整色相和飽和度，睫毛、瞳孔、高光保留</td><td>P3</td></tr>
-        <tr><td>直排字拼錯（MILLEENIUM）</td><td>W1、W5</td><td>擦掉原字（W1 用棉紙紋理蓋掉；W5 只擦字母，保留底下的水彩），用 Palatino 重排正確拼字</td><td>P4</td></tr>
-        <tr><td>直排字的字級、字距、位置不一，#03 多了連字號</td><td>W2、W3</td><td>三張統一用 Palatino 40 px、字距 5、同一中心點，顏色取各自主色</td><td>P4</td></tr>
-        <tr><td>主標題變成無襯線體</td><td>W3</td><td>擦掉原字、保留底板紋理，照 #02 量到的字高和字寬用襯線體重排</td><td>P4</td></tr>
-        <tr><td>圖表卡上模糊、看不懂的小數字</td><td>W1–W3 右側浮卡</td><td>清掉後用程式疊上正確的公式與標籤</td><td>W1–W3</td></tr>
-        <tr><td>亂碼小字</td><td>W4 星盤、W5 線稿卡</td><td>用 inpaint 擦掉，保留刻度和單獨的數字</td><td>P5</td></tr>
-        <tr><td>ChatGPT-chan 在桌布上看起來是橘色眼睛</td><td>W6 實機檢查</td><td>拆層時一小片臉頰被分進耳朵圖層，只保留耳朵本體</td><td>P6</td></tr>
-        <tr><td>時鐘把 Re(s)、∇·u 轉成大寫</td><td>W6 實機檢查</td><td>取消強制大寫，保留數學符號原本的大小寫</td><td>P6</td></tr>
-        <tr><td>桌布用的還是修正前的海報</td><td>W6 實機檢查</td><td>換成這一節修正後的海報</td><td>P6</td></tr>
+        <tr><td>異色瞳被畫成兩眼同色</td><td>Gemini 海報與學習圖卡（前面 6 次試跑也全錯）</td><td>用程式只針對單眼虹膜區域調整色相與飽和度，睫毛、瞳孔與高光原封不動。</td></tr>
+        <tr><td>左側直排字拼錯（拼成 MILLEENIUM）</td><td>Gemini 海報、書籍封面</td><td>以原圖棉紙／水彩底紋覆蓋錯字，再用 Palatino 字體重排正確拼字。</td></tr>
+        <tr><td>直排字大小與位置不一、還多了連字號</td><td>Claude 海報、ChatGPT 海報</td><td>三張統一為 Palatino 40 px、字距 5、相同對齊中心，並套用各自主色。</td></tr>
+        <tr><td>主標題跑成無襯線字體</td><td>ChatGPT 海報</td><td>擦掉原標題並保留底板墨紋，照其他兩張的字高比例重排襯線大寫標題。</td></tr>
+        <tr><td>圖表小數字模糊或出現亂碼小字</td><td>三張海報浮卡、圖卡星盤、封面線稿卡</td><td>清除模糊假字並保留底紋刻度，改用程式疊上正確的數學公式與圖表標籤。</td></tr>
+        <tr><td>桌布實機測試抓到細節偏差</td><td>Live2D 動態桌布</td><td>清掉 ChatGPT 娘誤分進耳朵層的臉頰反光（消除橘眼錯覺）、取消時鐘強制大寫以還原 <code>Re(s)</code> 與 <code>∇·u</code>、並同步換上最新修正版海報。</td></tr>
       </tbody>
     </table></div>
-    <p>W6 的三項修正先做在 <code>outputs/wallpaper_web_staged/</code>，實際跑起來截圖確認後，才套用到正式桌布（原檔已備份）。</p>
 
-    <h3>學到的事與還沒修的地方</h3>
+    <h3>老實說：學到的事與目前留著沒修的小瑕疵</h3>
     <ul>
-      <li>異色瞳在隔天生成的學習圖卡又畫錯，證明「寫進檢查清單、每件都跑一次」比修好一次就算了可靠。直排字拼錯也一樣：W5 封面又拼成 MILLEENIUM，Phase 5 時漏看，整理繳交稿逐張複查才補修（P4）。</li>
-      <li>W1 的浮水印被畫成兩行（P=NP 疊了兩次）。專案指示只寫「一行巨大浮水印」還不夠，之後的 prompt 要明確限制只能一行。</li>
-      <li>W5 封面背景的大浮水印，prompt 指定 Re(s) = 1/2，AI 卻畫成直排的「RS/2」，整理網頁版時逐張再看才發現。它和星盤線稿、螺旋曲線交疊，硬擦會連線稿一起擦壞，所以保留沒修。檢查清單只列了 MILLENNIUM PROBLEM 的拼字，之後要把浮水印的公式也列進去。</li>
-      <li>動態桌布在 16:9 螢幕用滿版模式時，左下主標題會被切掉（畫幅不同造成），建議用完整畫框模式；Claude-chan 頭轉到最右邊時，髮飾邊緣會露出一條淡淡的縫。</li>
+      <li><b>檢查清單比記憶可靠</b>：異色瞳和直排字拼錯在隔天做學習圖卡與封面時又重演了一次，證明把常見錯誤寫成固定檢查項目非常有必要。</li>
+      <li><b>海報 01 的背景浮水印</b>：<code>P = NP</code> 被 AI 畫成了上下兩行疊字；未來規範裡要更明確寫上「只能單行」。</li>
+      <li><b>書籍封面的背景浮水印</b>：原本指定 <code>Re(s) = 1/2</code>，AI 畫成了直排的 <code>RS/2</code>。因為它和星盤細線交疊在一起，硬擦會破壞線稿，決定誠實保留，並把「浮水印公式拼寫」補進未來的檢查清單。</li>
+      <li><b>動態桌布在 16:9 螢幕的滿版裁切</b>：因為海報本身是 21:9，若在 16:9 螢幕切換成滿版模式，左下角主標題會被裁到，建議維持預設的「21:9 完整畫框」觀賞；此外 Claude 娘轉頭到最右側極限角度時，髮飾邊緣會出現極細微的接縫。</li>
     </ul>
   </div>
 </div></section>
@@ -462,23 +487,23 @@ pre{padding-right:20px;padding-top:56px}
   <header><h2>五、參考來源與致謝</h2></header>
   <div>
     <ul>
-      <li><b>生成配方</b>：Stream C 參考 <a href="https://aitag.win/i/152693681">aitag.win/i/152693681</a> 的 Krea 2 Pixel 多段取樣工作流。</li>
-      <li><b>模型與 LoRA</b>：Krea 2 Turbo；LoRA 為 krea2-masterpieces-v51、si_(wooupp)、z3zz4-k2-5、houtei9、Detailer-KREA2，版權屬各自的作者。</li>
-      <li><b>角色設計</b>：三位角色的設定圖（<code>assets/</code> 裡的立繪與三視圖）只作為角色參考，Run 1、Run 3 曾當成參考圖輸入；Claude-chan 與 ChatGPT-chan 的 prompt 註明依 ZipZipPipe 的角色設計。</li>
-      <li><b>風格參考</b>：系列的數學編輯海報風格參考 SleepyRabbit 的數學主題編輯海報。</li>
-      <li><b>Live2D 工具</b>：See-Through（<a href="https://github.com/shitagaki-lab/see-through">shitagaki-lab/see-through</a>）、Anime2.5DRig（<a href="https://github.com/852wa/Anime2.5DRig">852wa</a>）、live2d-forge（<a href="https://github.com/pengx17/live2d-forge">pengx17</a>）、BiRefNet。</li>
-      <li><b>字型</b>：思源宋體（Noto Serif TC）、Palatino。</li>
+      <li><b>多段細化生圖工作流參考</b>：<a href="https://aitag.win/i/152693681">aitag.win/i/152693681</a> 的 Krea 2 Pixel 多段取樣流程。</li>
+      <li><b>模型與畫風 LoRA</b>：Krea 2 Turbo，搭配 <code>krea2-masterpieces-v51</code>、<code>si_(wooupp)</code>、<code>z3zz4-k2-5</code>、<code>houtei9</code>、<code>Detailer-KREA2</code>（版權皆屬原創作者）。</li>
+      <li><b>角色設計參考</b>：三位 AI 擬人角色之設定圖僅作角色外觀參考；Claude 娘與 ChatGPT 娘之設計參考 ZipZipPipe 的擬人設定。</li>
+      <li><b>編輯海報風格靈感</b>：參考 SleepyRabbit 的數學主題編輯海報構圖與氛圍。</li>
+      <li><b>開源 Live2D 與去背工具</b>：See-Through（<a href="https://github.com/shitagaki-lab/see-through">shitagaki-lab/see-through</a>）、Anime2.5DRig（<a href="https://github.com/852wa/Anime2.5DRig">852wa</a>）、live2d-forge（<a href="https://github.com/pengx17/live2d-forge">pengx17</a>）、BiRefNet。</li>
+      <li><b>使用字型</b>：思源宋體（Noto Serif TC）、Palatino。</li>
     </ul>
   </div>
 </div></section>
 </main>
 
 <section class="band close" aria-labelledby="closeT">
-  <h2 id="closeT">網頁、動態桌布程式和圖片<br class="br">都放在 GitHub</h2>
-  <p>下載後用任何靜態網頁伺服器打開 <code>index.html</code> 就能在本機執行。</p>
+  <h2 id="closeT">作品、網頁與互動桌布原始碼<br class="br">皆已公開在 GitHub</h2>
+  <p>下載整個專案後，用任一款本機靜態網頁伺服器打開 <code>index.html</code> 即可離線欣賞或匯入 Wallpaper Engine。</p>
   <div class="cta">
-    <a class="btn pri" href="https://github.com/otis222/millennium-style-series">GitHub 原始碼</a>
-    <a class="btn" href="#top">回到動態桌布</a>
+    <a class="btn pri" href="https://github.com/otis222/millennium-style-series">前往 GitHub 原始碼</a>
+    <a class="btn" href="#top">回到最上方玩動態桌布</a>
   </div>
 </section>
 
@@ -486,12 +511,12 @@ pre{padding-right:20px;padding-top:56px}
   <div class="wrap">
     <div class="cols">
       <div><a class="mark" href="#top"><i aria-hidden="true"></i>千禧年數學難題系列</a></div>
-      <div><h4>作品</h4><ul><li><a href="#top">W6 動態桌布</a></li><li><a href="#works">W1–W5 與總覽</a></li><li><a href="#consistency">風格一致性</a></li></ul></div>
-      <div><h4>製作</h4><ul><li><a href="#tools">工具與專案指示</a></li><li><a href="#process">製作流程</a></li><li><a href="#sources">參考來源與致謝</a></li></ul></div>
-      <div><h4>授權</h4><ul><li><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant">CC BY-NC 4.0</a></li><li><a href="https://github.com/otis222/millennium-style-series#授權">授權說明</a></li><li><a href="https://github.com/852wa/Anime2.5DRig">Anime2.5DRig（MIT）</a></li></ul></div>
+      <div><h4>作品展示</h4><ul><li><a href="#top">Live2D 互動動態桌布</a></li><li><a href="#works">海報、圖卡與書籍封面</a></li><li><a href="#consistency">風格一致與除錯</a></li></ul></div>
+      <div><h4>創作紀錄</h4><ul><li><a href="#rules">風格設定與工具</a></li><li><a href="#process">製作過程</a></li><li><a href="#sources">參考來源與致謝</a></li></ul></div>
+      <div><h4>授權條款</h4><ul><li><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant">CC BY-NC 4.0</a></li><li><a href="https://github.com/otis222/millennium-style-series#授權">授權說明</a></li><li><a href="https://github.com/852wa/Anime2.5DRig">Anime2.5DRig（MIT）</a></li></ul></div>
     </div>
     <div class="fine">
-      <p>本頁是第十二週作業的網頁版，文字與繳交內容相同；最上方的動態桌布是 <code>wallpaper_web/</code> 的實際程式。最後更新於 2026-12-06。</p>
+      <p>TAICA「生成式 AI：文字與圖像生成的原理與實務」第十二週作業展示網頁；頁首嵌有實際可互動的 Live2D 動態桌布。最後更新：2026-12-06。</p>
     </div>
   </div>
 </footer>
@@ -515,7 +540,7 @@ pre{padding-right:20px;padding-top:56px}
     lb.classList.remove('full');
     lbi.src = a.getAttribute('href');
     lbi.alt = img ? img.alt : '';
-    lbc.textContent = (a.dataset.cap || '') + '　點圖可切換原尺寸';
+    lbc.textContent = (a.dataset.cap || '') + '　（再點圖片可切換 1:1 原尺寸）';
     lb.showModal();
   });
   lbi.addEventListener('click', () => lb.classList.toggle('full'));
@@ -532,11 +557,11 @@ pre{padding-right:20px;padding-top:56px}
     });
   }
 
-  // The live wallpaper: the switch talks to demo/embed-bridge.js inside the frame.
+  // Live wallpaper bridge (talks to demo/embed-bridge.js inside the iframe)
   const NOW = [
-    ['Gemini-chan × P vs NP', 'Gemini-chan 指尖的發光節點放射出計算複雜度曲線，背景是 P = NP 浮水印，右側卡片是時間複雜度圖表；主標題 POLYNOMIAL TIME。'],
-    ['Claude-chan × 黎曼猜想', 'Claude-chan 的指尖碰到臨界線，線上的零點一顆顆發光，背景是 Re(s) = 1/2 浮水印；主標題 RIEMANN HYPOTHESIS，副標 CRITICAL LINE。'],
-    ['ChatGPT-chan × Navier-Stokes', 'ChatGPT-chan 的指尖帶出碧青色的流體流線，背景是 NAVIER-STOKES 浮水印；主標題 FLUID DYNAMICS，副標 SMOOTHNESS。']
+    ['Gemini 娘 × P vs NP', '指尖輕觸左側發光星體，放射出計算複雜度曲線，背景浮現 P = NP 浮水印，右側卡片呈現時間複雜度圖表。'],
+    ['Claude 娘 × 黎曼猜想', '指尖點亮臨界線上的發光零點，背景浮現 Re(s) = 1/2 浮水印，呈現溫潤的赤陶金與象牙白書卷氛圍。'],
+    ['ChatGPT 娘 × 納維－斯托克斯', '指尖帶出青色發光流體漩渦，背景是 NAVIER-STOKES 浮水印，搭配獨立物理擺動的龍翼、龍尾與雙手長袖。']
   ];
   const frame = document.querySelector('.screen iframe');
   const tBtns = [...document.querySelectorAll('.seg [data-t]')];
@@ -569,7 +594,6 @@ pre{padding-right:20px;padding-top:56px}
     });
   }
 
-  // Phone layout of wordy tables: each cell is labelled with its column head.
   for (const t of document.querySelectorAll('table.stack')) {
     const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent);
     for (const tr of t.querySelectorAll('tbody tr')) [...tr.cells].forEach((td, i) => { td.dataset.l = heads[i] || ''; });
