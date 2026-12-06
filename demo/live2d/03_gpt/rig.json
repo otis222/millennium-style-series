@@ -1,0 +1,567 @@
+{
+  "id": "03_gpt",
+  "name": "ChatGPT · Navier-Stokes (See-through + Anime2.5DRig)",
+  "canvas": {
+    "w": 2048,
+    "h": 1514
+  },
+  "placement": {
+    "x": 1296,
+    "y": 44,
+    "w": 2167,
+    "h": 1602,
+    "stageW": 3840,
+    "stageH": 1646
+  },
+  "anchors": {
+    "face": {
+      "cx": 924.2,
+      "cy": 331.3,
+      "x0": 775,
+      "y0": 174,
+      "x1": 1065,
+      "y1": 519
+    },
+    "eyeL": {
+      "x0": 834,
+      "y0": 402,
+      "x1": 878,
+      "y1": 435,
+      "icx": 859.8,
+      "icy": 414.2,
+      "closeY": 422.5
+    },
+    "eyeR": {
+      "x0": 924,
+      "y0": 343,
+      "x1": 984,
+      "y1": 388,
+      "icx": 951.9,
+      "icy": 363.1,
+      "closeY": 370.9
+    },
+    "mouth": {
+      "x0": 905,
+      "y0": 454,
+      "x1": 938,
+      "y1": 474,
+      "cx": 920.6,
+      "cy": 463.8
+    },
+    "neckPivot": {
+      "cx": 989.6,
+      "cy": 534.6
+    },
+    "neckTop": 391,
+    "neckBottom": 560,
+    "bodyPivot": {
+      "cx": 989.6,
+      "cy": 1514.0
+    },
+    "faceScale": 0.8709,
+    "hairRootY": 219.0,
+    "skeleton": {
+      "waistPivot": {
+        "x": 960,
+        "y": 1465
+      },
+      "armL": {
+        "mode": "free",
+        "shoulder": {
+          "x": 855,
+          "y": 620
+        },
+        "elbow": {
+          "x": 655,
+          "y": 815
+        },
+        "wrist": {
+          "x": 375,
+          "y": 755
+        },
+        "tip": {
+          "x": 55,
+          "y": 815
+        },
+        "capsuleR": 165,
+        "torsoCutX": 865,
+        "skirtCutX": 730,
+        "skirtCutY": 1050,
+        "sleeveDrop": 650,
+        "sleeveMinY": 790
+      },
+      "armR": {
+        "mode": "free",
+        "shoulder": {
+          "x": 1125,
+          "y": 645
+        },
+        "elbow": {
+          "x": 1270,
+          "y": 960
+        },
+        "wrist": {
+          "x": 1505,
+          "y": 1210
+        },
+        "tip": {
+          "x": 1715,
+          "y": 1380
+        },
+        "capsuleR": 175,
+        "torsoCutX": 1135,
+        "skirtCutX": 1210,
+        "skirtCutY": 1120,
+        "sleeveDrop": 500,
+        "sleeveMinY": 920
+      }
+    }
+  },
+  "tuning": {
+    "idleAmp": 0.72,
+    "hairAmp": 1.25,
+    "hairSoft": 1.45,
+    "fhAmp": 0.98,
+    "fhSoft": 0.48,
+    "accAmp": 1.35,
+    "breathAmp": 1.15,
+    "bustAmp": 0.62,
+    "mouseHeadGain": 0.42,
+    "mouseEyeGain": 0.7,
+    "eyeEase": 0.22,
+    "headParallax": 0.68
+  },
+  "layers": [
+    {
+      "id": "0:wings",
+      "name": "wings",
+      "bn": "wings",
+      "file": "layers/00_wings.webp",
+      "x": 55,
+      "y": 190,
+      "w": 716,
+      "h": 511,
+      "z": 0,
+      "depth": 0.46,
+      "group": "body",
+      "phys": "sway",
+      "fade": null,
+      "side": null,
+      "opacity": 1.0,
+      "strands": [
+        {
+          "x": 77,
+          "rootY": 617.0,
+          "tipY": 636.0
+        },
+        {
+          "x": 416,
+          "rootY": 401.0,
+          "tipY": 637.0
+        },
+        {
+          "x": 741,
+          "rootY": 240.0,
+          "tipY": 698.0
+        }
+      ]
+    },
+    {
+      "id": "1:tail",
+      "name": "tail",
+      "bn": "tail",
+      "file": "layers/01_tail.webp",
+      "x": 1388,
+      "y": 872,
+      "w": 376,
+      "h": 363,
+      "z": 1,
+      "depth": 0.48,
+      "group": "body",
+      "phys": "sway",
+      "fade": null,
+      "side": null,
+      "opacity": 1.0,
+      "strands": [
+        {
+          "x": 1502,
+          "rootY": 1063.0,
+          "tipY": 1230.0
+        },
+        {
+          "x": 1619,
+          "rootY": 942.0,
+          "tipY": 1101.0
+        },
+        {
+          "x": 1731,
+          "rootY": 880.0,
+          "tipY": 983.0
+        }
+      ]
+    },
+    {
+      "id": "2:back hair",
+      "name": "back hair",
+      "bn": "back hair",
+      "file": "layers/02_back_hair.webp",
+      "x": 19,
+      "y": 21,
+      "w": 1785,
+      "h": 1329,
+      "z": 2,
+      "depth": 0.54,
+      "group": "head",
+      "phys": "hair",
+      "fade": null,
+      "side": null,
+      "opacity": 1.0,
+      "strands": [
+        {
+          "x": 118,
+          "rootY": 219.0,
+          "tipY": 1260.0
+        },
+        {
+          "x": 404,
+          "rootY": 219.0,
+          "tipY": 1210.0
+        },
+        {
+          "x": 654,
+          "rootY": 219.0,
+          "tipY": 1256.0
+        },
+        {
+          "x": 1082,
+          "rootY": 23.0,
+          "tipY": 1018.0
+        },
+        {
+          "x": 1423,
+          "rootY": 219.0,
+          "tipY": 1347.0
+        },
+        {
+          "x": 1781,
+          "rootY": 219.0,
+          "tipY": 704.0
+        }
+      ]
+    },
+    {
+      "id": "3:topwear",
+      "name": "topwear",
+      "bn": "topwear",
+      "file": "layers/03_topwear.webp",
+      "x": 18,
+      "y": 507,
+      "w": 1716,
+      "h": 1007,
+      "z": 3,
+      "depth": 0.9,
+      "group": "body",
+      "phys": null,
+      "fade": null,
+      "side": null,
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "4:neck",
+      "name": "neck",
+      "bn": "neck",
+      "file": "layers/04_neck.webp",
+      "x": 922,
+      "y": 389,
+      "w": 123,
+      "h": 174,
+      "z": 4,
+      "depth": 0.95,
+      "group": "body",
+      "phys": null,
+      "fade": null,
+      "side": null,
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "5:ears",
+      "name": "ears",
+      "bn": "ears",
+      "file": "layers/05_ears.webp",
+      "x": 811,
+      "y": 311,
+      "w": 326,
+      "h": 181,
+      "z": 5,
+      "depth": 0.96,
+      "group": "head",
+      "phys": null,
+      "fade": null,
+      "side": null,
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "6:face",
+      "name": "face",
+      "bn": "face",
+      "file": "layers/06_face.webp",
+      "x": 773,
+      "y": 172,
+      "w": 295,
+      "h": 350,
+      "z": 6,
+      "depth": 1.0,
+      "group": "head",
+      "phys": null,
+      "fade": null,
+      "side": null,
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "7:mouth",
+      "name": "mouth",
+      "bn": "mouth_close",
+      "file": "layers/07_mouth.webp",
+      "x": 903,
+      "y": 452,
+      "w": 38,
+      "h": 25,
+      "z": 7,
+      "depth": 1.08,
+      "group": "head",
+      "phys": null,
+      "fade": null,
+      "side": null,
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "8:eyewhite_l",
+      "name": "eyewhite_l",
+      "bn": "eyewhite",
+      "file": "layers/08_eyewhite_l.webp",
+      "x": 832,
+      "y": 400,
+      "w": 49,
+      "h": 38,
+      "z": 8,
+      "depth": 1.06,
+      "group": "head",
+      "phys": null,
+      "fade": "eyeOpen",
+      "side": "L",
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "9:eyewhite_r",
+      "name": "eyewhite_r",
+      "bn": "eyewhite",
+      "file": "layers/09_eyewhite_r.webp",
+      "x": 922,
+      "y": 341,
+      "w": 65,
+      "h": 50,
+      "z": 9,
+      "depth": 1.06,
+      "group": "head",
+      "phys": null,
+      "fade": "eyeOpen",
+      "side": "R",
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "10:irides_l",
+      "name": "irides_l",
+      "bn": "irides",
+      "file": "layers/10_irides_l.webp",
+      "x": 845,
+      "y": 398,
+      "w": 32,
+      "h": 36,
+      "z": 10,
+      "depth": 1.08,
+      "group": "head",
+      "phys": null,
+      "fade": "eyeOpen",
+      "side": "L",
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "11:irides_r",
+      "name": "irides_r",
+      "bn": "irides",
+      "file": "layers/11_irides_r.webp",
+      "x": 930,
+      "y": 344,
+      "w": 44,
+      "h": 41,
+      "z": 11,
+      "depth": 1.08,
+      "group": "head",
+      "phys": null,
+      "fade": "eyeOpen",
+      "side": "R",
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "12:eyelash_l",
+      "name": "eyelash_l",
+      "bn": "eyelash",
+      "file": "layers/12_eyelash_l.webp",
+      "x": 799,
+      "y": 385,
+      "w": 84,
+      "h": 55,
+      "z": 12,
+      "depth": 1.12,
+      "group": "head",
+      "phys": null,
+      "fade": "eyeOpen",
+      "side": "L",
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "13:eyelash_r",
+      "name": "eyelash_r",
+      "bn": "eyelash",
+      "file": "layers/13_eyelash_r.webp",
+      "x": 888,
+      "y": 329,
+      "w": 119,
+      "h": 61,
+      "z": 13,
+      "depth": 1.12,
+      "group": "head",
+      "phys": null,
+      "fade": "eyeOpen",
+      "side": "R",
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "14:eye_close_l",
+      "name": "eye_close_l",
+      "bn": "eye_close",
+      "file": "layers/14_eye_close_l.webp",
+      "x": 799,
+      "y": 362,
+      "w": 108,
+      "h": 97,
+      "z": 14,
+      "depth": 1.12,
+      "group": "head",
+      "phys": null,
+      "fade": "eyeClose",
+      "side": "L",
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "15:eye_close_r",
+      "name": "eye_close_r",
+      "bn": "eye_close",
+      "file": "layers/15_eye_close_r.webp",
+      "x": 901,
+      "y": 317,
+      "w": 127,
+      "h": 106,
+      "z": 15,
+      "depth": 1.12,
+      "group": "head",
+      "phys": null,
+      "fade": "eyeClose",
+      "side": "R",
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "16:eyebrow_l",
+      "name": "eyebrow_l",
+      "bn": "eyebrow",
+      "file": "layers/16_eyebrow_l.webp",
+      "x": 805,
+      "y": 316,
+      "w": 156,
+      "h": 75,
+      "z": 16,
+      "depth": 1.14,
+      "group": "head",
+      "phys": null,
+      "fade": null,
+      "side": "L",
+      "opacity": 1.0,
+      "strands": null
+    },
+    {
+      "id": "17:front hair",
+      "name": "front hair",
+      "bn": "front hair",
+      "file": "layers/17_front_hair.webp",
+      "x": 702,
+      "y": 186,
+      "w": 432,
+      "h": 496,
+      "z": 17,
+      "depth": 1.28,
+      "group": "head",
+      "phys": "hair",
+      "fade": null,
+      "side": null,
+      "opacity": 1.0,
+      "strands": [
+        {
+          "x": 734,
+          "rootY": 334.0,
+          "tipY": 470.0
+        },
+        {
+          "x": 809,
+          "rootY": 210.0,
+          "tipY": 567.0
+        },
+        {
+          "x": 890,
+          "rootY": 190.0,
+          "tipY": 679.0
+        },
+        {
+          "x": 988,
+          "rootY": 238.0,
+          "tipY": 675.0
+        },
+        {
+          "x": 1066,
+          "rootY": 338.0,
+          "tipY": 572.0
+        }
+      ]
+    },
+    {
+      "id": "18:headwear",
+      "name": "headwear",
+      "bn": "headwear",
+      "file": "layers/18_headwear.webp",
+      "x": 967,
+      "y": 204,
+      "w": 170,
+      "h": 246,
+      "z": 18,
+      "depth": 1.3,
+      "group": "head",
+      "phys": null,
+      "fade": null,
+      "side": null,
+      "opacity": 1.0,
+      "strands": null
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Millennium Prize Problems · AI Gijinka Live Character + Dynamic UI (21:9)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="fit-contain theme-0">
+  <!-- Archival ambient backdrop for non-21:9 monitors in Contain mode -->
+  <div class="ambient-paper-bg" aria-hidden="true"></div>
+
+  <!-- 2.5D Perspective Viewport -->
+  <main class="viewport" id="viewport">
+    <div class="stage-wrapper" id="stageWrapper">
+      <div class="stage" id="stage">
+        <!-- Layer 0: Static 4K Plates (instant fallback before Live2D loads; switches to Clean Background Plate once Live2D activates) -->
+        <img id="poster-0" class="poster-plate" src="assets/poster_01_gemini.webp" alt="Gemini-chan — P vs NP (21:9)" decoding="sync" />
+        <img id="poster-1" class="poster-plate" src="assets/poster_02_claude.webp" alt="Claude-chan — Riemann Hypothesis (21:9)" decoding="sync" />
+        <img id="poster-2" class="poster-plate" src="assets/poster_03_gpt.webp" alt="ChatGPT-chan — Navier-Stokes (21:9)" decoding="sync" />
+
+        <!-- Layer 0B: Clean Background Plates (character cleanly removed for zero-jelly Live2D motion!) -->
+        <img id="plate-0" class="clean-plate" src="assets/plate_01_gemini.webp" alt="" decoding="sync" />
+        <img id="plate-1" class="clean-plate" src="assets/plate_02_claude.webp" alt="" decoding="sync" />
+        <img id="plate-2" class="clean-plate" src="assets/plate_03_gpt.webp" alt="" decoding="sync" />
+
+        <!-- Layer 1: True Multi-Layer Live2D WebGL1 Engine (See-through 20-layer decomposition + Anime2.5DRig 120Hz double-spring physics + FBO iris clip + real drawn eye_close) -->
+        <canvas id="live2dCanvas" width="2048" height="1144"></canvas>
+
+        <!-- Layer 2: Crisp Foreground Right-Side UI Cards (occludes right-side swaying hair cleanly) -->
+        <img id="cards-0" class="cards-overlay" src="assets/cards_01_gemini.webp" alt="" decoding="sync" />
+        <img id="cards-1" class="cards-overlay" src="assets/cards_02_claude.webp" alt="" decoding="sync" />
+        <img id="cards-2" class="cards-overlay" src="assets/cards_03_gpt.webp" alt="" decoding="sync" />
+
+        <!-- Layer 3: High-DPI 60fps Dynamic UI & Mathematical Field Canvas (locked to 3840x1646 coordinate space) -->
+        <canvas id="fxCanvas" width="3840" height="1646"></canvas>
+
+        <!-- Minimalist Swiss Editorial Live Clock & Telemetry HUD -->
+        <div class="editorial-clock" id="editorialClock">
+          <div class="clock-time" id="clockTime">17:28:00</div>
+          <div class="clock-meta">
+            <span id="clockDate">2026 · 12 · 05 · SAT</span>
+            <span class="meta-sep">/</span>
+            <span id="clockEq">P ⊆ NP · ARCHIVE 01</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sleek Auto-Hiding Floating Trilogy Switcher -->
+  <nav class="floating-hud" id="floatingHud" aria-label="Trilogy Controls">
+    <div class="hud-group">
+      <button class="hud-btn active" data-theme="0" title="Shortcut: 1">
+        <span class="dot dot-gemini"></span>
+        <span>01 · Gemini <em>P vs NP</em></span>
+      </button>
+      <button class="hud-btn" data-theme="1" title="Shortcut: 2">
+        <span class="dot dot-claude"></span>
+        <span>02 · Claude <em>Riemann</em></span>
+      </button>
+      <button class="hud-btn" data-theme="2" title="Shortcut: 3">
+        <span class="dot dot-gpt"></span>
+        <span>03 · GPT <em>Navier-Stokes</em></span>
+      </button>
+    </div>
+
+    <div class="hud-divider"></div>
+
+    <div class="hud-group">
+      <button class="hud-icon-btn on" id="btnCharMotion" title="Toggle Live Character Animation (M)">
+        <span id="motionLabel">LIVE</span>
+      </button>
+      <button class="hud-icon-btn" id="btnSlideshow" title="Auto Slideshow (Space)">
+        <span id="slideshowLabel">PLAY</span>
+      </button>
+      <button class="hud-icon-btn" id="btnFit" title="Toggle Contain / Cover (F)">
+        <span id="fitLabel">21:9</span>
+      </button>
+      <button class="hud-icon-btn" id="btnAudio" title="Toggle Live Microphone / Harmonic Audio (A)">
+        <span id="audioLabel">SYNTH</span>
+      </button>
+      <button class="hud-icon-btn on" id="btnClock" title="Toggle Editorial Clock (C)">
+        <span id="clockLabel">CLK</span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="live2dEngine.js"></script>
+  <script src="app.js"></script>
+  <script src="embed-bridge.js"></script>
+</body>
+</html>

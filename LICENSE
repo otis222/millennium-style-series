@@ -1,0 +1,18 @@
+Copyright (c) 2026 otis222
+
+This work (the web page, the live wallpaper code and the images in this
+repository) is licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+
+You may share and adapt it for non-commercial purposes, as long as you give
+appropriate credit, provide a link to the license, and indicate if changes
+were made.
+
+Summary: https://creativecommons.org/licenses/by-nc/4.0/
+Legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+This license only covers what the author can license. It grants no rights in
+third-party material: the character designs the series refers to
+(ZipZipPipe), the models and LoRAs used to generate the images (each under its
+own terms), and demo/live2dEngine.js's Anime2.5DRig-derived parts, which remain
+under the MIT License reproduced in THIRD_PARTY_NOTICES.md.
