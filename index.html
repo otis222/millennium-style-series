@@ -11,7 +11,7 @@
 <meta property="og:description" content="一份專案指示、一組鎖定的生成配方，做出 5 件作品和 1 個延伸用途，最上方是實際執行中的 Live2D 動態桌布。">
 <meta property="og:image" content="https://otis222.github.io/millennium-style-series/thumb.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#06070B">
+<meta name="theme-color" content="#F5F3EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
@@ -19,17 +19,17 @@
 /* VOICE   occasion: an art series presented like a launched product; hushed, exact, expensive
    IDEA    a product page in a dark showroom: the live wallpaper on a display under one spotlight, then the series and its full write-up
    PICTURE the running W6 wallpaper in a display bezel that tilts open as the page scrolls, with a segmented switch for the three characters
-   COLOUR  showroom black #06070B in every theme, moon-ring ivory light #EDE8DF from the top, paper #F5F3EE for the main button, each character's swatch colour as its accent
+   COLOUR  the series' own cotton paper #F5F3EE and ink #2B2522, its obsidian panel #11131B for the display, the plate band and code; each character's swatch colour as its accent
    TYPE    Noto Sans TC 700 tight for display and text, EB Garamond / Palatino for the series' Latin codes
    LAYOUT  laptop: slim bar, title over the display, switch beneath, then two-column sections; phone: title, display, switch, stacked sections */
-:root{color-scheme:dark;--bg:#06070B;--panel:#0D0F15;--raise:#14161E;--ink:#F4F5F8;--text:#BCC0CC;--muted:#8D92A1;--line:rgb(255 255 255/.085);--line2:rgb(255 255 255/.16);--moon:#EDE8DF;--paper:#F5F3EE;--gem:#A39CC9;--cla:#D08A66;--gpt:#A8C4C6;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--latin:"Palatino Linotype",Palatino,"Book Antiqua","EB Garamond",serif}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#F5F3EE;--paper2:#ECE7DE;--ink:#2B2522;--text:#3A332F;--muted:#645D56;--line:#D3CBBF;--line2:#C3B9AB;--plate:#11131B;--pink:#EDE8DF;--pmuted:#ABA59C;--moon:#EDE8DF;--gem:#4654AD;--cla:#983B13;--gpt:#2F6E6C;--gemL:#A39CC9;--claL:#B46B4A;--gptL:#A8C4C6;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--latin:"Palatino Linotype",Palatino,"Book Antiqua","EB Garamond",serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.8 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--moon);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gem);outline-offset:3px}
 .band{padding-block:clamp(36px,5vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin-inline:auto}
 h1,h2,h3,h4{color:var(--ink);font-family:var(--sans);margin:0;text-wrap:balance}
@@ -42,37 +42,37 @@ ul,ol{padding-left:1.3em}
 li{margin:.3em 0}
 li::marker{color:var(--muted)}
 b,strong{font-weight:700;color:var(--ink)}
-code{font:.9em/1.5 Consolas,"SFMono-Regular",Menlo,monospace;background:rgb(255 255 255/.07);color:#E6E8EE;padding:.12em .4em;border-radius:5px;overflow-wrap:anywhere}
+code{font:.9em/1.5 Consolas,"SFMono-Regular",Menlo,monospace;background:var(--paper2);color:var(--ink);padding:.12em .4em;border-radius:5px;overflow-wrap:anywhere}
 /* top bar */
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:60px;padding-inline:max(4vw,16px);background:rgb(6 7 11/.74);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:60px;padding-inline:max(4vw,16px);background:rgb(245 243 238/.84);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
-.mark i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--moon);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px rgb(237 232 223/.45);flex:none}
+.mark i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px rgb(43 37 34/.35);flex:none}
 .links{display:flex;gap:4px 22px;margin-left:auto;font-size:14px}
 .links a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:8px 0}
 .links a:hover{color:var(--ink)}
 .gh{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap}
-.gh:hover{background:rgb(255 255 255/.06)}
+.gh:hover{background:rgb(43 37 34/.05)}
 .gh svg{width:17px;height:17px;fill:currentColor}
 /* first screen: title, then the running wallpaper under one light */
-.stage{position:relative;padding:clamp(30px,4.2vw,60px) max(5vw,16px) clamp(40px,5vw,72px);background:radial-gradient(56% 62% at 50% 0%,rgb(237 232 223/.15),rgb(237 232 223/.04) 55%,transparent 78%),linear-gradient(90deg,transparent 47%,rgb(237 232 223/.035) 50%,transparent 53%);text-align:center}
+.stage{position:relative;padding:clamp(30px,4.2vw,60px) max(5vw,16px) clamp(40px,5vw,72px);background:radial-gradient(60% 70% at 50% 0%,#FFFFFF,rgb(255 255 255/.4) 50%,transparent 80%);text-align:center}
 .lede{font-size:clamp(16px,1.35vw,18px);line-height:1.75;color:var(--text);max-width:38em;margin:18px auto 0}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line2);color:var(--ink);background:rgb(255 255 255/.04)}
-.btn:hover{background:rgb(255 255 255/.09)}
-.btn.pri{background:var(--paper);color:#0B0C12;border-color:var(--paper)}
-.btn.pri:hover{background:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line2);color:var(--ink);background:rgb(255 255 255/.55)}
+.btn:hover{background:#fff}
+.btn.pri{background:var(--plate);color:var(--pink);border-color:var(--plate)}
+.btn.pri:hover{background:#262935}
 .btn svg{width:17px;height:17px;fill:currentColor}
-.device{position:relative;max-width:1240px;margin:clamp(26px,3.2vw,44px) auto 0;padding:clamp(6px,.8vw,11px);border-radius:clamp(12px,1.4vw,20px);background:linear-gradient(180deg,#1D2029,#0C0D12 70%);border:1px solid var(--line2);box-shadow:0 1px 0 rgb(255 255 255/.12) inset,0 40px 80px -40px #000;transform-origin:50% 100%}
-.device::after{content:"";position:absolute;left:10%;right:10%;bottom:-46px;height:46px;background:radial-gradient(closest-side,rgb(237 232 223/.13),transparent);pointer-events:none}
+.device{position:relative;max-width:1240px;margin:clamp(26px,3.2vw,44px) auto 0;padding:clamp(6px,.8vw,11px);border-radius:clamp(12px,1.4vw,20px);background:linear-gradient(180deg,#1D2029,#0C0D12 70%);border:1px solid #2A2C35;box-shadow:0 1px 0 rgb(255 255 255/.12) inset,0 36px 60px -36px rgb(17 19 27/.6);transform-origin:50% 100%}
+.device::after{content:"";position:absolute;left:10%;right:10%;bottom:-46px;height:46px;background:radial-gradient(closest-side,rgb(17 19 27/.16),transparent);pointer-events:none}
 .screen{position:relative;aspect-ratio:21/9;border-radius:clamp(6px,.7vw,10px);overflow:hidden;background:#14151C}
 .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:clamp(30px,3.6vw,44px);padding:5px;border:1px solid var(--line2);border-radius:14px;background:rgb(255 255 255/.03)}
+.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:clamp(30px,3.6vw,44px);padding:5px;border:1px solid var(--line);border-radius:14px;background:rgb(255 255 255/.6)}
 .seg button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid transparent;border-radius:10px;background:none;color:var(--muted);font:500 14px/1 var(--sans);cursor:pointer;white-space:nowrap}
 .seg button:hover{color:var(--ink)}
-.seg button[aria-pressed=true]{background:rgb(255 255 255/.1);border-color:var(--line2);color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--plate);border-color:var(--plate);color:var(--pink)}
 .seg button[hidden]{display:none}
 .seg i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
-.seg .sep{width:1px;align-self:stretch;margin:6px 4px;background:var(--line2)}
+.seg .sep{width:1px;align-self:stretch;margin:6px 4px;background:var(--line)}
 .now{margin:22px auto 0;max-width:44em}
 .now h2{font-size:clamp(22px,2.2vw,28px)}
 .now p{margin:10px auto 0;color:var(--text);font-size:15.5px;line-height:1.75}
@@ -80,14 +80,17 @@ code{font:.9em/1.5 Consolas,"SFMono-Regular",Menlo,monospace;background:rgb(255 
 /* section heads: big heading left, muted text right */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}
 .split p{margin:0;color:var(--text)}
-/* the series as plates */
+/* the series as plates: the posters' charcoal panel, tilted like it */
+.plates{--t:clamp(18px,4vw,60px);background:var(--plate);color:var(--pink);clip-path:polygon(0 var(--t),100% 0,100% calc(100% - var(--t)),0 100%);padding-block:calc(var(--t) + clamp(30px,4vw,56px))}
+.plates h2{color:var(--pink)}
+.plates .split p{color:var(--pmuted)}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:30px}
 .row2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.6667fr) minmax(0,.8664fr);grid-template-rows:auto auto;column-gap:18px}
 .row2>figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin:0}
 .pl{margin:0}
-.pl img,.w6m img{border-radius:10px;border:1px solid var(--line)}
-.pl figcaption{font-size:14px;line-height:1.55;color:var(--muted);padding-top:12px;word-break:keep-all}
-.pl figcaption b{color:var(--ink);font-weight:500;display:block}
+.pl img,.w6m img{border-radius:10px;border:1px solid rgb(255 255 255/.08);box-shadow:0 10px 24px -14px #000}
+.pl figcaption{font-size:14px;line-height:1.55;color:var(--pmuted);padding-top:12px;word-break:keep-all}
+.pl figcaption b{color:var(--pink);font-weight:500;display:block}
 .pl figcaption b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.55em;background:var(--c);vertical-align:.1em}
 .w6m{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;contain:size}
 .w6m a:last-child{min-height:0}
@@ -111,19 +114,19 @@ figure.fig figcaption b{color:var(--ink)}
 .sw{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:14px;align-items:center;font-size:15px;color:var(--ink)}
 .chips{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line2)}
 .chips i{flex:1}
-.tbl{overflow-x:auto;margin:1em 0 1.8em;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.tbl{overflow-x:auto;margin:1em 0 1.8em;border:1px solid var(--line);border-radius:12px;background:rgb(255 255 255/.5)}
 table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65}
 th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
 tbody tr:last-child td{border-bottom:0}
-th{font-weight:700;color:var(--ink);white-space:nowrap;background:rgb(255 255 255/.03)}
+th{font-weight:700;color:var(--ink);white-space:nowrap;background:var(--paper2)}
 td:first-child{font-weight:500;color:var(--ink)}
 .code-box{position:relative;margin:1em 0 1.5em;max-width:46em}
-pre{margin:0;overflow-x:auto;background:var(--panel);color:#E6E8EE;border:1px solid var(--line);padding:18px 20px;padding-right:96px;border-radius:12px;font:14.5px/1.75 Consolas,"SFMono-Regular",Menlo,"Noto Sans TC",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-.copy{position:absolute;top:8px;right:8px;min-height:40px;min-width:72px;padding:0 14px;border:1px solid var(--line2);border-radius:9px;background:var(--raise);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
-.copy:hover{background:#1E212B}
+pre{margin:0;overflow-x:auto;background:var(--plate);color:var(--pink);border:1px solid var(--plate);padding:18px 20px;padding-right:96px;border-radius:12px;font:14.5px/1.75 Consolas,"SFMono-Regular",Menlo,"Noto Sans TC",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{position:absolute;top:8px;right:8px;min-height:40px;min-width:72px;padding:0 14px;border:1px solid #3A3D48;border-radius:9px;background:#1C1F29;color:var(--pink);font:500 14px var(--sans);cursor:pointer}
+.copy:hover{background:#272B37}
 .note{font-size:15px;color:var(--muted)}
 /* closing and footer */
-.close{text-align:center;background:radial-gradient(50% 80% at 50% 100%,rgb(237 232 223/.09),transparent 75%)}
+.close{text-align:center;background:radial-gradient(50% 80% at 50% 100%,var(--paper2),transparent 75%)}
 .close p{margin:14px auto 0;color:var(--text)}
 .foot{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
@@ -135,14 +138,14 @@ pre{margin:0;overflow-x:auto;background:var(--panel);color:#E6E8EE;border:1px so
 .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
 .fine p{margin:0;max-width:none}
 /* zoom viewer */
-dialog{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:rgb(6 7 11/.96);color:var(--ink);overflow:auto}
-dialog::backdrop{background:rgb(6 7 11/.96)}
+dialog{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:rgb(10 11 15/.95);color:var(--pink);overflow:auto}
+dialog::backdrop{background:rgb(10 11 15/.95)}
 .lbw{min-height:100%;display:grid;place-items:center;padding:60px 16px 20px}
 .lbw img{max-height:calc(100vh - 120px);width:auto;cursor:zoom-in}
 dialog.full .lbw img{max-height:none;max-width:none;width:min(2400px,220vw);cursor:zoom-out}
 dialog.full .lbw{place-items:start}
-.lbc{font-size:14px;color:var(--muted);margin:10px 0 0;text-align:center;max-width:none}
-.x{position:fixed;top:10px;right:12px;width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;background:var(--raise);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.lbc{font-size:14px;color:var(--pmuted);margin:10px 0 0;text-align:center;max-width:none}
+.x{position:fixed;top:10px;right:12px;width:44px;height:44px;border:1px solid #3A3D48;border-radius:50%;background:#1C1F29;color:var(--pink);font-size:22px;line-height:1;cursor:pointer;z-index:2}
 @media(max-width:899px){.sec,.split{grid-template-columns:minmax(0,1fr)}.sec{gap:10px}.sec>header h2{position:static}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.gh{margin-left:auto}}
 @media(max-width:600px){
 body{font-size:16px}
@@ -208,24 +211,24 @@ pre{padding-right:20px;padding-top:56px}
   </div>
 </section>
 
-<section class="band" aria-labelledby="overview">
+<section class="band plates" aria-labelledby="overview">
   <div class="wrap">
     <div class="split">
       <h2 id="overview">五件作品，<br>加一個延伸用途</h2>
       <p>生成式 AI：文字與圖像生成的原理與實務，第十二週作業「統一風格圖像產生的 Agent」。圖片點一下可以放大。</p>
     </div>
     <div class="row3">
-      <figure class="pl" style="--c:var(--gem)"><a class="zoom" href="img/W1.jpg" data-cap="W1　海報／桌布　Gemini-chan × P vs NP　21:9"><img src="img/W1-1200.jpg" width="1200" height="514" alt="W1 海報：Gemini-chan 伸手碰觸發光節點，左側是複雜度曲線與 P = NP 浮水印"></a>
+      <figure class="pl" style="--c:var(--gemL)"><a class="zoom" href="img/W1.jpg" data-cap="W1　海報／桌布　Gemini-chan × P vs NP　21:9"><img src="img/W1-1200.jpg" width="1200" height="514" alt="W1 海報：Gemini-chan 伸手碰觸發光節點，左側是複雜度曲線與 P = NP 浮水印"></a>
         <figcaption><b>W1　海報／桌布　21:9</b>Gemini-chan × P vs NP</figcaption></figure>
-      <figure class="pl" style="--c:var(--cla)"><a class="zoom" href="img/W2.jpg" data-cap="W2　海報／桌布　Claude-chan × 黎曼猜想　21:9"><img src="img/W2-1200.jpg" width="1200" height="514" alt="W2 海報：Claude-chan 的指尖碰到臨界線，背景是 Re(s) = 1/2 浮水印"></a>
+      <figure class="pl" style="--c:var(--claL)"><a class="zoom" href="img/W2.jpg" data-cap="W2　海報／桌布　Claude-chan × 黎曼猜想　21:9"><img src="img/W2-1200.jpg" width="1200" height="514" alt="W2 海報：Claude-chan 的指尖碰到臨界線，背景是 Re(s) = 1/2 浮水印"></a>
         <figcaption><b>W2　海報／桌布　21:9</b>Claude-chan × 黎曼猜想</figcaption></figure>
-      <figure class="pl" style="--c:var(--gpt)"><a class="zoom" href="img/W3.jpg" data-cap="W3　海報／桌布　ChatGPT-chan × Navier-Stokes　21:9"><img src="img/W3-1200.jpg" width="1200" height="514" alt="W3 海報：ChatGPT-chan 帶出碧青色的流體流線，背景是 NAVIER-STOKES 浮水印"></a>
+      <figure class="pl" style="--c:var(--gptL)"><a class="zoom" href="img/W3.jpg" data-cap="W3　海報／桌布　ChatGPT-chan × Navier-Stokes　21:9"><img src="img/W3-1200.jpg" width="1200" height="514" alt="W3 海報：ChatGPT-chan 帶出碧青色的流體流線，背景是 NAVIER-STOKES 浮水印"></a>
         <figcaption><b>W3　海報／桌布　21:9</b>ChatGPT-chan × Navier-Stokes</figcaption></figure>
     </div>
     <div class="row2">
-      <figure class="pl" style="--c:var(--gem)"><a class="zoom" href="img/W4.jpg" data-cap="W4　學習圖卡　Gemini-chan × P vs NP　4:5"><img src="img/W4-1200.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="W4 學習圖卡：上半部是 Gemini-chan 主視覺，下半部是 P vs NP 的中文重點說明"></a>
+      <figure class="pl" style="--c:var(--gemL)"><a class="zoom" href="img/W4.jpg" data-cap="W4　學習圖卡　Gemini-chan × P vs NP　4:5"><img src="img/W4-1200.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="W4 學習圖卡：上半部是 Gemini-chan 主視覺，下半部是 P vs NP 的中文重點說明"></a>
         <figcaption><b>W4　學習圖卡　4:5</b>Gemini-chan × P vs NP</figcaption></figure>
-      <figure class="pl" style="--c:var(--cla)"><a class="zoom" href="img/W5.jpg" data-cap="W5　書籍封面　Claude-chan × 黎曼猜想　2:3"><img src="img/W5-1200.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="W5 書籍封面：上方紙帶是書名《黎曼猜想》，Claude-chan 占下方四分之三"></a>
+      <figure class="pl" style="--c:var(--claL)"><a class="zoom" href="img/W5.jpg" data-cap="W5　書籍封面　Claude-chan × 黎曼猜想　2:3"><img src="img/W5-1200.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="W5 書籍封面：上方紙帶是書名《黎曼猜想》，Claude-chan 占下方四分之三"></a>
         <figcaption><b>W5　書籍封面　2:3</b>Claude-chan × 黎曼猜想</figcaption></figure>
       <figure class="pl w6" style="--c:var(--moon)">
         <div class="w6m">
